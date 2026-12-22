@@ -1,0 +1,2211 @@
+<!--
+  GPU Benchmarks Hierarchy 2026 — Unified 1080p Raster Edition
+  Original v1 created by David Ajulu (https://github.com/sleepycheezo)
+  License: MIT (Open Source — free to fork, edit, and redistribute with attribution)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPU Benchmarks Hierarchy 2026 — Unified 1080p Raster Edition</title>
+  <meta name="author" content="David Ajulu" />
+  <meta name="description" content="Interactive 2026 GPU Benchmarks Hierarchy unifying 96 GPUs across 9 architectures onto a calibrated 1080p raster FPS scale with specs, used-market value, PCIe lane advisories, and 4-way comparison." />
+  <meta property="og:title" content="GPU Benchmarks Hierarchy 2026 — Unified 1080p Raster Edition" />
+  <meta property="og:description" content="Compare 96 GPUs from GTX 1050 to RTX 5090 with calibrated 1080p FPS, used-market pricing, FPS/$100 value matrix, and full hardware specs. Original v1 by David Ajulu." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='20' cy='42' r='6' fill='%2322c55e'/%3E%3Ccircle cx='32' cy='30' r='6' fill='%233b82f6'/%3E%3Ccircle cx='44' cy='18' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --grid: #e2e8f0;
+      --grid-strong: #cbd5e1;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.16);
+      --good: #16a34a;
+      --good-bg: #dcfce7;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --bad: #dc2626;
+      --bad-bg: #fee2e2;
+      --nvidia: #16a34a;
+      --amd: #dc2626;
+      --intel: #2563eb;
+      --tooltip-bg: rgba(15, 23, 42, 0.96);
+      --tooltip-text: #f8fafc;
+      --tooltip-muted: #94a3b8;
+      --radius: 10px;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #263244;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --grid: #1e293b;
+      --grid-strong: #334155;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.6);
+      --good: #4ade80;
+      --good-bg: rgba(34, 197, 94, 0.16);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --bad: #f87171;
+      --bad-bg: rgba(239, 68, 68, 0.16);
+      --tooltip-bg: rgba(2, 6, 23, 0.97);
+      --tooltip-text: #f8fafc;
+      --tooltip-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 12px 16px 84px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .creator-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: border-color 0.14s, color 0.14s;
+    }
+    .creator-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-2); border-color: var(--accent); }
+    .btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn.vendor-nvidia.active { background: #15803d; border-color: #15803d; color: #fff; }
+    .btn.vendor-amd.active { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+    .btn.vendor-intel.active { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+    .btn-sm { padding: 4px 8px; font-size: 0.73rem; }
+    .btn-icon { padding: 6px 8px; }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s;
+    }
+    .segmented button:hover { color: var(--text); }
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Quick Tip Bar */
+    .tip-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.77rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .tip-bar.hidden { display: none; }
+    .tip-bar kbd {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 0.7rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .search-wrap {
+      position: relative;
+      min-width: 210px;
+      flex: 1 1 220px;
+      max-width: 320px;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 6px 28px 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--accent); background: var(--surface); }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: none;
+    }
+    .search-clear.visible { display: block; }
+
+    /* Smart Filters Drawer */
+    .filters-drawer {
+      display: none;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filters-drawer.open { display: flex; }
+    .filter-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .filter-item select, .filter-item input[type="range"] {
+      accent-color: var(--accent);
+    }
+    .filter-item select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 0.75rem;
+    }
+    .filter-count {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Summary Ribbon */
+    .summary-ribbon {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 820px) {
+      .summary-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+    .stat-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stat-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Pinned Inspector */
+    .inspector {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+    .inspector.open { display: block; }
+    .inspector-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .inspector-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .inspector-title h2 { margin: 0; font-size: 1.08rem; font-weight: 800; }
+    .inspector-desc {
+      margin: 0 0 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+      gap: 7px;
+    }
+    .spec-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+    }
+    .spec-k { font-size: 0.66rem; text-transform: uppercase; color: var(--text-soft); font-weight: 700; }
+    .spec-v { font-size: 0.82rem; font-weight: 700; color: var(--text); margin-top: 1px; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .chip.good { background: var(--good-bg); color: var(--good); border-color: transparent; }
+    .chip.warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+    .chip.bad { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
+
+    /* Main Card */
+    .main-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px 12px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      transition: opacity 0.14s, border-color 0.14s;
+    }
+    .legend-pill.dim { opacity: 0.38; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .legend-meta {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      flex-wrap: wrap;
+    }
+    .dot-sample {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+    .dot-sample.solid { background: var(--text); }
+    .dot-sample.hollow { border: 2px solid var(--text); background: var(--surface); }
+
+    /* Footer Attribution */
+    .site-footer {
+      margin-top: 14px;
+      padding: 10px 4px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+    .site-footer a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .site-footer a:hover { text-decoration: underline; }
+
+    /* SVG Container */
+    .chart-wrap {
+      width: 100%;
+      position: relative;
+      user-select: none;
+    }
+    .chart-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .gpu-node { cursor: pointer; transition: opacity 0.12s; }
+    .gpu-node.dimmed { opacity: 0.16; }
+    .gpu-node.highlighted .gpu-dot { filter: drop-shadow(0 0 5px rgba(37, 99, 235, 0.75)); }
+    .gpu-label {
+      font-size: 9.6px;
+      font-weight: 600;
+      fill: var(--text);
+      pointer-events: none;
+    }
+    .gpu-node.highlighted .gpu-label { font-weight: 800; }
+    .leader-line {
+      fill: none;
+      stroke: var(--border-strong);
+      stroke-width: 1;
+      pointer-events: none;
+    }
+    .gpu-node.highlighted .leader-line {
+      stroke: var(--accent);
+      stroke-width: 1.6;
+    }
+
+    /* Ranked Table */
+    .ranked-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .rank-row {
+      display: grid;
+      grid-template-columns: 36px minmax(145px, 1.35fr) minmax(130px, 2fr) 68px 86px 76px 76px 74px 66px;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.77rem;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .rank-row:hover { border-color: var(--accent); background: var(--surface-2); }
+    .rank-row.is-baseline { border-color: var(--accent); background: var(--accent-soft); }
+    .rank-header {
+      background: var(--surface-2);
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      cursor: default;
+      border-color: transparent;
+    }
+    .rank-header:hover { border-color: transparent; background: var(--surface-2); }
+    .rank-bar-bg {
+      height: 11px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .rank-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    @media (max-width: 1020px) {
+      .rank-row {
+        grid-template-columns: 32px 1.4fr 1.5fr 60px 76px 68px 60px;
+      }
+      .hide-md { display: none; }
+    }
+    @media (max-width: 680px) {
+      .rank-row {
+        grid-template-columns: 28px 1.4fr 1fr 56px 62px;
+      }
+      .hide-sm { display: none; }
+    }
+
+    /* Bulletproof Tooltip (Google Sites Iframe Safe) */
+    #tooltip {
+      position: fixed;
+      z-index: 9999;
+      display: none;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none !important;
+      width: 318px;
+      max-width: calc(100vw - 24px);
+      background: var(--tooltip-bg);
+      color: var(--tooltip-text);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.76rem;
+      transition: opacity 0.08s ease;
+    }
+    #tooltip * { pointer-events: none !important; }
+    #tooltip.is-visible {
+      display: block;
+      visibility: visible;
+      opacity: 1;
+    }
+    .tt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .tt-name { font-size: 0.92rem; font-weight: 800; }
+    .tt-fps { font-size: 0.92rem; font-weight: 800; color: #60a5fa; }
+    .tt-sub { font-size: 0.71rem; color: var(--tooltip-muted); margin-bottom: 6px; }
+    .tt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 8px;
+      padding: 6px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 6px;
+    }
+    .tt-k { color: var(--tooltip-muted); font-size: 0.67rem; text-transform: uppercase; }
+    .tt-v { font-weight: 700; font-size: 0.75rem; }
+    .tt-desc { font-size: 0.71rem; color: #cbd5e1; line-height: 1.35; }
+    .tt-note {
+      margin-top: 5px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      font-size: 0.69rem;
+    }
+
+    /* Compare Tray */
+    .compare-tray {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 900;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      box-shadow: var(--shadow-lg);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: calc(100vw - 24px);
+    }
+    .compare-tray.open { display: flex; }
+    .compare-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .compare-chip button {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      cursor: pointer;
+      font-weight: 800;
+      padding: 0 2px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+    .meth-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+    }
+    .meth-box h4 {
+      margin: 0 0 4px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .meth-box p { margin: 0; color: var(--text-muted); line-height: 1.45; }
+    .meth-rec {
+      background: var(--good-bg);
+      border: 1px solid var(--good);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.81rem;
+      color: var(--text);
+    }
+    .meth-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin: 8px 0 10px;
+    }
+    .meth-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .meth-card.rec {
+      background: var(--good-bg);
+      border-color: var(--good);
+      color: var(--text);
+    }
+    .meth-card h4 {
+      margin: 0 0 5px;
+      font-size: 0.84rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .meth-formula {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 10px;
+      margin: 7px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+    table.cmp-table th, table.cmp-table td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    table.cmp-table th { background: var(--surface-2); font-weight: 700; }
+    table.cmp-table td.win { background: var(--good-bg); color: var(--good); font-weight: 800; }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1500;
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="title-group">
+        <h1>
+          GPU Benchmarks Hierarchy 2026
+          <span class="badge-pill">Unified 1080p Raster</span>
+          <a class="creator-pill" href="https://github.com/sleepycheezo" target="_blank" rel="noopener noreferrer" title="Original v1 Creator">Original v1 by David Ajulu</a>
+        </h1>
+        <p class="subtitle">Combines Tom's Hardware's 2020–2026 GPU benchmark charts (96 GPUs, 9 architectures) onto one 1080p Raster FPS scale — with Launch MSRP, Est. Used Pricing, Efficiency &amp; PCIe Advisories.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="btnMethodology" title="Plain-English guide to how the two charts are combined">How It Works</button>
+        <button class="btn" id="btnShare" title="Copy shareable link with current view and filters">Share Link</button>
+        <button class="btn" id="btnCsv" title="Download filtered dataset as CSV">Export CSV</button>
+        <button class="btn" id="btnPng" title="Export active chart as 2x PNG">Export PNG</button>
+        <button class="btn btn-icon" id="btnShortcuts" title="Keyboard shortcuts (?)">?</button>
+        <button class="btn btn-icon" id="btnTheme" title="Toggle Dark Mode (D)">🌙</button>
+      </div>
+    </header>
+
+    <!-- Dismissible Quick Tip -->
+    <div class="tip-bar" id="tipBar">
+      <span><strong>Quick tips:</strong> Click any GPU to set a <strong>100% baseline</strong> &amp; inspect specs · <kbd>Shift</kbd> + Click to add up to 4 GPUs to <strong>Compare</strong> · Press <kbd>/</kbd> to search, <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> to switch views, <kbd>D</kbd> for dark mode.</span>
+      <button class="btn btn-sm" id="btnDismissTip">Got it</button>
+    </div>
+
+    <!-- Main Toolbar -->
+    <section class="toolbar">
+      <div class="toolbar-row">
+        <div class="toolbar-group">
+          <div class="segmented" id="viewTabs" role="tablist">
+            <button data-view="scatter" class="active">1. Generational Scatter</button>
+            <button data-view="ranked">2. Ranked List</button>
+            <button data-view="value">3. Value Matrix</button>
+          </div>
+          <div class="segmented" id="calTabs" title="Calculation Mode — Pure Raster is recommended when shopping">
+            <button data-cal="aggregate" class="active">Pure Raster (Rec.)</button>
+            <button data-cal="piecewise">Strict TH (Vendor)</button>
+            <button data-cal="global">Strict TH (Global)</button>
+          </div>
+        </div>
+
+        <div class="toolbar-group">
+          <div class="search-wrap">
+            <input type="text" id="searchInput" placeholder="Search GPU, VRAM, PCIe (e.g. 3070, x8)..." />
+            <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+          </div>
+          <button class="btn" id="btnFilters">
+            Smart Filters <span class="filter-count hidden" id="filterBadge">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="toolbar-group">
+          <span style="font-size:0.73rem;font-weight:700;color:var(--text-soft);">Producers:</span>
+          <button class="btn btn-sm vendor-nvidia active" data-vendor="NVIDIA">NVIDIA</button>
+          <button class="btn btn-sm vendor-amd active" data-vendor="AMD">AMD</button>
+          <button class="btn btn-sm vendor-intel active" data-vendor="Intel">Intel</button>
+
+          <span style="font-size:0.73rem;font-weight:700;color:var(--text-soft);margin-left:6px;">Source:</span>
+          <div class="segmented" id="sourceTabs">
+            <button data-source="all" class="active">All</button>
+            <button data-source="direct">Direct 2026</button>
+            <button data-source="legacy" title="Older GPUs scaled from Tom's Hardware's 1080p Medium chart">Older (Scaled)</button>
+          </div>
+        </div>
+
+        <div class="toolbar-group" id="scatterControls">
+          <div class="segmented" id="labelTabs">
+            <button data-labels="all" class="active">Labels: All</button>
+            <button data-labels="key">Key Only</button>
+            <button data-labels="hover">Hover Only</button>
+          </div>
+          <span style="font-size:0.73rem;color:var(--text-soft);margin-left:4px;">Height:</span>
+          <input type="range" id="heightSlider" min="480" max="1400" step="20" value="680" style="width:90px;accent-color:var(--accent);" />
+          <button class="btn btn-sm" data-preset="520">Compact</button>
+          <button class="btn btn-sm active" data-preset="680">Balanced</button>
+          <button class="btn btn-sm" data-preset="1050">Expanded</button>
+        </div>
+
+        <div class="toolbar-group hidden" id="rankedControls">
+          <span style="font-size:0.73rem;color:var(--text-soft);">Sort by:</span>
+          <select id="rankSort" style="background:var(--surface-2);color:var(--text);border:1px solid var(--border-strong);border-radius:6px;padding:4px 8px;font-size:0.76rem;">
+            <option value="fps">Performance (FPS)</option>
+            <option value="used">Used Price (Low → High)</option>
+            <option value="value">Best Used Value (FPS / $100)</option>
+            <option value="eff">Efficiency (FPS / 100W)</option>
+            <option value="msrp">Launch MSRP (Low → High)</option>
+          </select>
+        </div>
+
+        <div class="toolbar-group hidden" id="valueControls">
+          <div class="segmented" id="priceBasisTabs">
+            <button data-basis="used" class="active">Est. Used Price</button>
+            <button data-basis="msrp">Launch MSRP</button>
+          </div>
+          <button class="btn btn-sm active" id="btnPareto">Pareto Frontier</button>
+          <button class="btn btn-sm active" id="btnCapX">Cap X-Axis ≤ $800</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Smart Hardware Filters -->
+      <div class="filters-drawer" id="filtersDrawer">
+        <div class="filter-item">
+          <label for="budgetRange"><strong>Max Used Budget:</strong> <span id="budgetVal">$2,500</span></label>
+          <input type="range" id="budgetRange" min="50" max="2500" step="25" value="2500" />
+        </div>
+        <div class="filter-item">
+          <label for="minVram"><strong>Min VRAM:</strong></label>
+          <select id="minVram">
+            <option value="0">Any</option>
+            <option value="8">8GB+</option>
+            <option value="12">12GB+</option>
+            <option value="16">16GB+</option>
+            <option value="24">24GB+</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="maxTdp"><strong>Max TDP:</strong></label>
+          <select id="maxTdp">
+            <option value="999">Any</option>
+            <option value="150">≤ 150W</option>
+            <option value="220">≤ 220W</option>
+            <option value="300">≤ 300W</option>
+          </select>
+        </div>
+        <button class="btn btn-sm" id="btnX16Only">PCIe x16 Only</button>
+        <button class="btn btn-sm" id="btnFavOnly">★ Shortlist Only</button>
+        <button class="btn btn-sm" id="btnResetFilters" style="margin-left:auto;">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- Live Summary Ribbon -->
+    <section class="summary-ribbon">
+      <div class="stat-card">
+        <span class="stat-label">Visible GPUs</span>
+        <span class="stat-val" id="statCount">96 / 96</span>
+        <span class="stat-sub" id="statBaseline">Click a GPU to set baseline</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Best Used Value</span>
+        <span class="stat-val" id="statBestVal">—</span>
+        <span class="stat-sub" id="statBestValSub">FPS per $100 (used)</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Most Efficient</span>
+        <span class="stat-val" id="statBestEff">—</span>
+        <span class="stat-sub" id="statBestEffSub">FPS per 100W TDP</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Median Used Price</span>
+        <span class="stat-val" id="statMedian">—</span>
+        <span class="stat-sub" id="statMedianSub">Across visible GPUs</span>
+      </div>
+    </section>
+
+    <!-- Pinned GPU Spec Inspector -->
+    <section class="inspector" id="inspector"></section>
+
+    <!-- Main Chart / View Area -->
+    <main class="main-card">
+      <div id="scatterView">
+        <div class="chart-wrap" id="scatterWrap"></div>
+        <div class="legend" id="archLegend"></div>
+      </div>
+
+      <div id="rankedView" class="hidden">
+        <div class="ranked-list" id="rankedList"></div>
+      </div>
+
+      <div id="valueView" class="hidden">
+        <div class="chart-wrap" id="valueWrap"></div>
+        <div class="legend" id="valueLegend"></div>
+      </div>
+    </main>
+
+    <!-- Footer Attribution -->
+    <footer class="site-footer">
+      <span>Original v1 created by <a href="https://github.com/sleepycheezo" target="_blank" rel="noopener noreferrer">David Ajulu</a> · Open Source (MIT License) — free to fork &amp; edit.</span>
+      <span>Benchmark data combined from Tom's Hardware (2020–2026) · Est. used pricing as of Dec 2026.</span>
+    </footer>
+  </div>
+
+  <!-- Floating Tooltip -->
+  <div id="tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Compare Tray -->
+  <div class="compare-tray" id="compareTray"></div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const ARCHS = [
+    { id: 'blackwell_ada', label: 'Blackwell / Ada', color: '#65a30d', darkColor: '#a3e635', vendor: 'NVIDIA', weight: 1.25 },
+    { id: 'rdna4_3',       label: 'RDNA 4 / 3',      color: '#b91c1c', darkColor: '#f87171', vendor: 'AMD',    weight: 1.15 },
+    { id: 'ampere',        label: 'Ampere',          color: '#16a34a', darkColor: '#4ade80', vendor: 'NVIDIA', weight: 1.1 },
+    { id: 'rdna2',         label: 'RDNA 2',          color: '#7c3aed', darkColor: '#a78bfa', vendor: 'AMD',    weight: 1.1 },
+    { id: 'intel_arc',     label: 'Intel Arc',       color: '#1d4ed8', darkColor: '#60a5fa', vendor: 'Intel',  weight: 0.9 },
+    { id: 'turing',        label: 'Turing',          color: '#9333ea', darkColor: '#c084fc', vendor: 'NVIDIA', weight: 1.15 },
+    { id: 'rdna1',         label: 'RDNA',            color: '#0891b2', darkColor: '#22d3ee', vendor: 'AMD',    weight: 0.85 },
+    { id: 'vega_polaris',  label: 'Vega / Polaris',  color: '#ea580c', darkColor: '#fb923c', vendor: 'AMD',    weight: 0.9 },
+    { id: 'pascal_other',  label: 'Pascal / Other',  color: '#334155', darkColor: '#94a3b8', vendor: 'NVIDIA', weight: 1.15 }
+  ];
+
+  const NV_ANCHORS = [
+    [0, 0], [88.8, 44.5], [122.0, 61.0], [146.5, 74.0], [154.5, 87.0],
+    [160.5, 94.5], [169.5, 111.5], [174.5, 119.5], [176.5, 123.0], [179.0, 131.5]
+  ];
+  const AMD_ANCHORS = [
+    [0, 0], [116.5, 51.5], [133.5, 62.0], [137.0, 64.0], [141.0, 69.5],
+    [151.0, 74.5], [159.0, 79.0], [163.0, 83.0], [170.0, 95.5], [173.5, 102.5],
+    [176.0, 112.0], [177.5, 117.0], [181.0, 118.0], [182.0, 123.0], [189.0, 145.0], [191.0, 161.5]
+  ];
+
+  function interp(curve, x) {
+    if (x <= curve[0][0]) return curve[0][1];
+    for (let i = 1; i < curve.length; i++) {
+      if (x <= curve[i][0]) {
+        const [x0, y0] = curve[i - 1];
+        const [x1, y1] = curve[i];
+        return y0 + ((x - x0) / (x1 - x0)) * (y1 - y0);
+      }
+    }
+    const [x0, y0] = curve[curve.length - 2];
+    const [x1, y1] = curve[curve.length - 1];
+    return y1 + ((x - x1) / (x1 - x0)) * (y1 - y0);
+  }
+
+  const RAW_GPUS = [
+    // Blackwell / Ada (18 Direct)
+    ['rtx5090','RTX 5090','NVIDIA','blackwell_ada',203.5,null,null,32,'GDDR7',512,1792,21760,2407,575,'PCIe 5.0 x16',2025,1999,2250,1,'Blackwell flagship with 32GB GDDR7 and a massive 512-bit bus dominating 1080p–4K rasterization.',''],
+    ['rtx4090','RTX 4090','NVIDIA','blackwell_ada',183.5,195.5,null,24,'GDDR6X',384,1008,16384,2520,450,'PCIe 4.0 x16',2022,1599,1650,1,'Former Ada Lovelace halo card; still #2 overall in raster gaming with 24GB VRAM.',''],
+    ['rtx5080','RTX 5080','NVIDIA','blackwell_ada',167.0,null,null,16,'GDDR7',256,960,10752,2617,360,'PCIe 5.0 x16',2025,999,1080,1,'High-end Blackwell card delivering strong high-refresh performance with fast GDDR7 bandwidth.',''],
+    ['rtx4080s','RTX 4080 Super','NVIDIA','blackwell_ada',158.5,192.0,null,16,'GDDR6X',256,736,10240,2550,320,'PCIe 4.0 x16',2024,999,840,0,'Refreshed Ada Lovelace 4080 with full AD103 silicon and slightly faster memory.',''],
+    ['rtx4080','RTX 4080','NVIDIA','blackwell_ada',156.5,190.5,null,16,'GDDR6X',256,717,9728,2505,320,'PCIe 4.0 x16',2022,1199,790,1,'Highly efficient Ada high-end GPU with strong 1080p/1440p raster throughput.',''],
+    ['rtx5070ti','RTX 5070 Ti','NVIDIA','blackwell_ada',155.0,null,null,16,'GDDR7',256,896,8960,2452,300,'PCIe 5.0 x16',2025,749,760,1,'Blackwell upper-midrange sweet spot matching RTX 4080 raster speed with 16GB GDDR7.',''],
+    ['rtx4070tis','RTX 4070 Ti Super','NVIDIA','blackwell_ada',141.0,187.0,null,16,'GDDR6X',256,672,8448,2610,285,'PCIe 4.0 x16',2024,799,680,0,'Upgraded 4070 Ti moving to a 256-bit bus and 16GB VRAM for longevity.',''],
+    ['rtx4070ti','RTX 4070 Ti','NVIDIA','blackwell_ada',135.0,185.0,null,12,'GDDR6X',192,504,7680,2610,285,'PCIe 4.0 x16',2023,799,560,0,'High-clocked AD104 GPU delivering RTX 3090 Ti-class raster performance at lower wattage.',''],
+    ['rtx5070','RTX 5070','NVIDIA','blackwell_ada',132.0,null,null,12,'GDDR7',192,672,6144,2512,250,'PCIe 5.0 x16',2025,549,540,1,'Midrange Blackwell card pairing 12GB GDDR7 with strong 1080p/1440p frame rates.',''],
+    ['rtx4070s','RTX 4070 Super','NVIDIA','blackwell_ada',126.5,183.5,null,12,'GDDR6X',192,504,7168,2475,220,'PCIe 4.0 x16',2024,599,490,0,'One of the most power-efficient Ada cards, ~15% faster than the vanilla RTX 4070.',''],
+    ['rtx4070','RTX 4070','NVIDIA','blackwell_ada',111.0,178.0,null,12,'GDDR6X',192,504,5888,2475,200,'PCIe 4.0 x16',2023,599,430,1,'200W midrange staple matching RTX 3080 rasterization with 12GB VRAM.',''],
+    ['rtx5060ti16','RTX 5060 Ti 16GB','NVIDIA','blackwell_ada',105.0,null,null,16,'GDDR7',128,448,4608,2572,180,'PCIe 5.0 x8',2025,429,410,1,'16GB Blackwell midrange card; uses an x8 PCIe link so PCIe 4.0/5.0 boards are ideal.',''],
+    ['rtx5060ti8','RTX 5060 Ti 8GB','NVIDIA','blackwell_ada',100.0,null,null,8,'GDDR7',128,448,4608,2572,180,'PCIe 5.0 x8',2025,379,340,0,'8GB variant of the 5060 Ti; trails the 16GB model in VRAM-heavy modern titles.',''],
+    ['rtx4060ti16','RTX 4060 Ti 16GB','NVIDIA','blackwell_ada',89.0,162.5,null,16,'GDDR6',128,288,4352,2535,165,'PCIe 4.0 x8',2023,499,350,0,'16GB Ada card with low power draw but constrained by a 128-bit bus and x8 lanes.',''],
+    ['rtx5060','RTX 5060','NVIDIA','blackwell_ada',88.0,null,null,8,'GDDR7',128,448,3840,2497,145,'PCIe 5.0 x8',2025,299,280,1,'Mainstream Blackwell 1080p card with GDDR7 bandwidth and 145W efficiency.',''],
+    ['rtx4060ti8','RTX 4060 Ti 8GB','NVIDIA','blackwell_ada',87.5,160.5,null,8,'GDDR6',128,288,4352,2535,160,'PCIe 4.0 x8',2023,399,275,0,'Efficient 1080p Ada GPU limited by 8GB VRAM and PCIe 4.0 x8 interface.',''],
+    ['rtx4060','RTX 4060','NVIDIA','blackwell_ada',71.5,142.0,null,8,'GDDR6',128,272,3072,2460,115,'PCIe 4.0 x8',2023,299,225,1,'Ultra-efficient 115W 1080p GPU popular for compact builds and modest PSUs.',''],
+    ['rtx5050','RTX 5050','NVIDIA','blackwell_ada',69.0,null,null,8,'GDDR6',128,320,2560,2572,130,'PCIe 5.0 x8',2025,249,215,1,'Entry-level Blackwell GPU performing right near the RTX 4060 in 1080p raster.',''],
+
+    // RDNA 4 / 3 (11 Direct + 1 Legacy = 12)
+    ['rx7900xtx','RX 7900 XTX','AMD','rdna4_3',161.5,191.0,null,24,'GDDR6',384,960,6144,2500,355,'PCIe 4.0 x16',2022,999,740,1,'AMD RDNA 3 flagship with 24GB VRAM and strong raw rasterization value.',''],
+    ['rx9070xt','RX 9070 XT','AMD','rdna4_3',157.0,null,null,16,'GDDR6',256,640,4096,2970,304,'PCIe 5.0 x16',2025,599,610,1,'RDNA 4 flagship rivaling the RTX 5070 Ti and RX 7900 XTX at a competitive price.',''],
+    ['rx7900xt','RX 7900 XT','AMD','rdna4_3',145.0,189.0,null,20,'GDDR6',320,800,5376,2400,315,'PCIe 4.0 x16',2022,899,560,1,'20GB RDNA 3 upper-tier GPU with generous memory bandwidth.',''],
+    ['rx9070','RX 9070','AMD','rdna4_3',140.5,null,null,16,'GDDR6',256,640,3584,2520,220,'PCIe 5.0 x16',2025,549,530,1,'Highly efficient 220W RDNA 4 card with 16GB VRAM and strong 1080p/1440p raster.',''],
+    ['rx7900gre','RX 7900 GRE','AMD','rdna4_3',null,185.0,134.9,16,'GDDR6',256,576,5120,2245,260,'PCIe 4.0 x16',2024,549,470,0,'Golden Rabbit Edition RDNA 3 card slotting cleanly between RX 7800 XT and RX 7900 XT.','Scaled from older 1080p Medium chart using AMD bridge cards.'],
+    ['rx9070gre','RX 9070 GRE','AMD','rdna4_3',120.0,null,null,12,'GDDR6',192,432,3072,2790,220,'PCIe 5.0 x16',2025,449,430,0,'Cut-down RDNA 4 Navi 48 card edging out the RX 7800 XT at 1080p.',''],
+    ['rx7800xt','RX 7800 XT','AMD','rdna4_3',118.0,181.0,null,16,'GDDR6',256,624,3840,2430,263,'PCIe 4.0 x16',2023,499,410,1,'16GB RDNA 3 midrange favorite offering strong raster performance per dollar.',''],
+    ['rx7700xt','RX 7700 XT*','AMD','rdna4_3',102.5,173.5,null,12,'GDDR6',192,432,3456,2544,245,'PCIe 4.0 x16',2023,449,330,0,'12GB RDNA 3 GPU delivering crisp 100+ FPS 1080p ultra rasterization.',''],
+    ['rx9060xt16','RX 9060 XT 16GB','AMD','rdna4_3',98.0,null,null,16,'GDDR6',128,320,2048,3130,160,'PCIe 5.0 x16',2025,349,335,1,'16GB RDNA 4 mainstream card with a full PCIe 5.0 x16 interface (great for PCIe 3.0 boards).',''],
+    ['rx9060xt8','RX 9060 XT 8GB','AMD','rdna4_3',93.0,null,null,8,'GDDR6',128,320,2048,3130,150,'PCIe 5.0 x16',2025,299,275,0,'8GB RDNA 4 card retaining full x16 PCIe lanes for legacy motherboard compatibility.',''],
+    ['rx7600xt','RX 7600 XT','AMD','rdna4_3',74.5,151.0,null,16,'GDDR6',128,288,2048,2755,190,'PCIe 4.0 x8',2024,329,245,0,'16GB Navi 33 card with higher clocks and double the VRAM of the RX 7600.',''],
+    ['rx7600','RX 7600','AMD','rdna4_3',69.5,141.0,null,8,'GDDR6',128,288,2048,2655,165,'PCIe 4.0 x8',2023,269,195,1,'Budget RDNA 3 1080p card rivaling the RTX 4060 and RTX 5050 in rasterization.',''],
+
+    // Ampere (9 Direct + 1 Legacy = 10)
+    ['rtx3090ti','RTX 3090 Ti*','NVIDIA','ampere',131.5,179.0,null,24,'GDDR6X',384,1008,10752,1860,450,'PCIe 4.0 x16',2022,1999,720,1,'Full GA102 Ampere halo card with 24GB VRAM and 450W TDP.',''],
+    ['rtx3090','RTX 3090','NVIDIA','ampere',123.0,176.5,null,24,'GDDR6X',384,936,10496,1695,350,'PCIe 4.0 x16',2020,1499,640,0,'24GB Ampere workstation/gaming powerhouse still popular for local AI & 1440p.',''],
+    ['rtx3080ti','RTX 3080 Ti','NVIDIA','ampere',119.5,174.5,null,12,'GDDR6X',384,912,10240,1665,350,'PCIe 4.0 x16',2021,1199,440,0,'Nearly RTX 3090 gaming performance with half the VRAM at much lower used prices.',''],
+    ['rtx308012','RTX 3080 12GB*','NVIDIA','ampere',null,171.0,115.5,12,'GDDR6X',384,912,8960,1710,350,'PCIe 4.0 x16',2022,799,395,0,'Upgraded 3080 with 384-bit bus and 12GB GDDR6X bridging 3080 10GB and 3080 Ti.','Scaled from older 1080p Medium chart using NVIDIA bridge cards.'],
+    ['rtx3080','RTX 3080','NVIDIA','ampere',111.5,169.5,null,10,'GDDR6X',320,760,8704,1710,320,'PCIe 4.0 x16',2020,699,340,1,'Iconic Ampere GPU offering strong used-market raster performance despite 10GB VRAM.',''],
+    ['rtx3070ti','RTX 3070 Ti','NVIDIA','ampere',94.5,160.5,null,8,'GDDR6X',256,608,6144,1770,290,'PCIe 4.0 x16',2021,599,265,0,'GDDR6X-equipped GA104 card running ~8% ahead of the RTX 3070 at 290W.',''],
+    ['rtx3070','RTX 3070','NVIDIA','ampere',87.0,154.5,null,8,'GDDR6',256,448,5888,1725,220,'PCIe 4.0 x16',2020,499,230,1,'High-value used Ampere card matching RTX 4060 Ti 8GB in 1080p raster at 220W.',''],
+    ['rtx3060ti','RTX 3060 Ti','NVIDIA','ampere',74.0,146.5,null,8,'GDDR6',256,448,4864,1665,200,'PCIe 4.0 x16',2020,399,195,1,'Used-market value legend; 256-bit bus keeps it ahead of the RTX 4060 in raw raster.',''],
+    ['rtx3060','RTX 3060 12GB','NVIDIA','ampere',61.0,122.0,null,12,'GDDR6',192,360,3584,1777,170,'PCIe 4.0 x16',2021,329,185,1,'12GB VRAM buffer helps this midrange Ampere card age gracefully in modern games.',''],
+    ['rtx3050','RTX 3050','NVIDIA','ampere',44.5,88.8,null,8,'GDDR6',128,224,2560,1777,130,'PCIe 4.0 x8',2022,249,130,1,'Entry-level 8GB Ampere card (130W); uses x8 lanes and trails GTX 1070 Ti in broader raster suites.',''],
+
+    // RDNA 2 (9 Direct + 3 Legacy = 12)
+    ['rx6950xt','RX 6950 XT*','AMD','rdna2',123.0,182.0,null,16,'GDDR6',256,576,5120,2310,335,'PCIe 4.0 x16',2022,1099,430,1,'RDNA 2 flagship matching RTX 3090 in 1080p raster with 16GB VRAM.',''],
+    ['rx6900xt','RX 6900 XT','AMD','rdna2',117.0,177.5,null,16,'GDDR6',256,512,5120,2250,300,'PCIe 4.0 x16',2020,999,390,0,'Full Navi 21 silicon with 128MB Infinity Cache delivering strong 1080p/1440p FPS.',''],
+    ['rx6800xt','RX 6800 XT','AMD','rdna2',112.0,176.0,null,16,'GDDR6',256,512,4608,2250,300,'PCIe 4.0 x16',2020,649,340,1,'Standout used-market 16GB card matching RTX 3080 raster speed with extra VRAM.',''],
+    ['rx6800','RX 6800','AMD','rdna2',95.5,170.0,null,16,'GDDR6',256,512,3840,2105,250,'PCIe 4.0 x16',2020,579,290,0,'Efficient 250W 16GB RDNA 2 card beating the RTX 3070 Ti in rasterization.',''],
+    ['rx6750xt','RX 6750 XT*','AMD','rdna2',83.0,163.0,null,12,'GDDR6',192,432,2560,2600,250,'PCIe 4.0 x16',2022,549,255,0,'Clock-bumped Navi 22 card with 18Gbps GDDR6 and 12GB VRAM.',''],
+    ['rx6700xt','RX 6700 XT','AMD','rdna2',79.0,159.0,null,12,'GDDR6',192,384,2560,2581,230,'PCIe 4.0 x16',2021,479,235,1,'Top-tier budget 12GB used GPU beating RTX 3060 Ti and RTX 4060 in raster.',''],
+    ['rx6700','RX 6700 10GB*','AMD','rdna2',null,145.5,71.5,10,'GDDR6',160,320,2304,2450,175,'PCIe 4.0 x16',2022,369,205,0,'Rare 10GB Navi 22 card offering solid efficiency and 1080p performance.','Scaled from older 1080p Medium chart using AMD bridge cards.'],
+    ['rx6650xt','RX 6650 XT*','AMD','rdna2',64.0,137.0,null,8,'GDDR6',128,280,2048,2635,180,'PCIe 4.0 x8',2022,399,180,0,'Refreshed 6600 XT with faster memory edging out the RTX 3060 12GB in raster.',''],
+    ['rx6600xt','RX 6600 XT*','AMD','rdna2',62.0,133.5,null,8,'GDDR6',128,256,2048,2589,160,'PCIe 4.0 x8',2021,379,165,0,'Efficient 1080p RDNA 2 card matching RTX 3060 raster speed at 160W.',''],
+    ['rx6600','RX 6600','AMD','rdna2',51.5,116.5,null,8,'GDDR6',128,224,1792,2491,132,'PCIe 4.0 x8',2021,329,145,1,'Perennial budget value king: 132W TDP and strong 1080p FPS per dollar.',''],
+    ['rx6500xt','RX 6500 XT*','AMD','rdna2',null,65.5,null,4,'GDDR6',64,144,1024,2815,107,'PCIe 4.0 x4',2022,199,95,0,'Severely bottlenecked by 4GB VRAM and a narrow PCIe 4.0 x4 link on PCIe 3.0 systems.','Avoid on PCIe 3.0 motherboards due to x4 lane bottleneck.'],
+    ['rx6400','RX 6400','AMD','rdna2',null,51.0,null,4,'GDDR6',64,128,768,2321,53,'PCIe 4.0 x4',2022,159,85,0,'Slot-powered 53W low-profile card; hampered by 4GB VRAM and x4 PCIe lanes.','Avoid on PCIe 3.0 motherboards due to x4 lane bottleneck.'],
+
+    // Intel Arc (2 Direct Battlemage + 5 Legacy Alchemist = 7)
+    ['arcb580','Arc B580','Intel','intel_arc',71.0,null,null,12,'GDDR6',192,456,2560,2670,190,'PCIe 4.0 x8',2024,249,235,1,'Battlemage value disruptor: 12GB VRAM and RTX 4060-matching 1080p raster at $249 MSRP.',''],
+    ['arcb570','Arc B570','Intel','intel_arc',63.0,null,null,10,'GDDR6',160,380,2304,2500,150,'PCIe 4.0 x8',2025,219,195,1,'10GB Battlemage budget GPU edging past the RTX 3060 12GB at 150W.',''],
+    ['arca77016','Arc A770 16GB','Intel','intel_arc',null,116.0,null,16,'GDDR6',256,560,4096,2100,225,'PCIe 4.0 x16',2022,349,215,1,'Alchemist flagship with 16GB VRAM and high memory bandwidth; requires Resizable BAR.','Scaled from older 1080p Medium chart using midpoint bridge curve.'],
+    ['arca7708','Arc A770 8GB*','Intel','intel_arc',null,115.0,null,8,'GDDR6',256,512,4096,2100,225,'PCIe 4.0 x16',2022,329,180,0,'8GB Alchemist top die with strong DX12 performance when ReBAR is enabled.','Scaled from older 1080p Medium chart using midpoint bridge curve.'],
+    ['arca750','Arc A750','Intel','intel_arc',null,110.0,null,8,'GDDR6',256,512,3584,2050,225,'PCIe 4.0 x16',2022,289,155,0,'Budget Alchemist GPU delivering solid DX12 raster performance on modern platforms.','Scaled from older 1080p Medium chart using midpoint bridge curve.'],
+    ['arca580','Arc A580*','Intel','intel_arc',null,101.0,null,8,'GDDR6',256,512,3072,1700,185,'PCIe 4.0 x16',2023,179,135,0,'Entry-midrange Alchemist card with a wide 256-bit memory bus.','Scaled from older 1080p Medium chart using midpoint bridge curve.'],
+    ['arca380','Arc A380*','Intel','intel_arc',null,54.5,null,6,'GDDR6',96,186,1024,2000,75,'PCIe 4.0 x8',2022,139,95,0,'75W entry Alchemist GPU prized mainly for AV1 hardware encoding.','Scaled from older 1080p Medium chart using midpoint bridge curve.'],
+
+    // Turing (14 Legacy)
+    ['rtx2080ti','RTX 2080 Ti','NVIDIA','turing',null,151.0,77.5,11,'GDDR6',352,616,4352,1545,250,'PCIe 3.0 x16',2018,999,240,1,'Turing flagship with 11GB VRAM and 352-bit bus; still beats RTX 3060 Ti in raster.','Pure Raster mode: +1.5 FPS vs strict TH Medium scale reflecting 11GB/352-bit advantage.'],
+    ['rtx2080s','RTX 2080 Super','NVIDIA','turing',null,141.0,71.5,8,'GDDR6',256,496,3072,1815,250,'PCIe 3.0 x16',2019,699,185,0,'High-clocked TU104 Turing GPU matching RTX 4060 rasterization at 250W.',''],
+    ['rtx2080','RTX 2080','NVIDIA','turing',null,136.5,68.5,8,'GDDR6',256,448,2944,1710,215,'PCIe 3.0 x16',2018,699,170,0,'Original Turing high-end GPU delivering solid 1080p performance on the used market.',''],
+    ['rtx2070s','RTX 2070 Super','NVIDIA','turing',null,129.5,65.5,8,'GDDR6',256,448,2560,1770,215,'PCIe 3.0 x16',2019,499,160,1,'Cut-down TU104 card that remains a strong used-market 1080p performer.',''],
+    ['rtx2070','RTX 2070','NVIDIA','turing',null,119.0,59.5,8,'GDDR6',256,448,2304,1620,175,'PCIe 3.0 x16',2018,499,145,0,'Balanced 175W Turing GPU sitting right near the RTX 3060 12GB in raw raster.',''],
+    ['rtx2060s','RTX 2060 Super','NVIDIA','turing',null,112.0,56.5,8,'GDDR6',256,448,2176,1650,175,'PCIe 3.0 x16',2019,399,140,0,'Upgraded 2060 with 8GB VRAM and a 256-bit bus matching vanilla RTX 2070 closely.',''],
+    ['rtx2060','RTX 2060','NVIDIA','turing',null,100.5,50.5,6,'GDDR6',192,336,1920,1680,160,'PCIe 3.0 x16',2019,349,120,1,'First mainstream RTX card; still faster than RTX 3050 in raw raster despite 6GB VRAM.',''],
+    ['gtx1660ti','GTX 1660 Ti','NVIDIA','turing',null,85.5,43.0,6,'GDDR6',192,288,1536,1770,120,'PCIe 3.0 x16',2019,279,100,0,'120W Turing card without RT cores; solid eSports 1080p value.',''],
+    ['gtx1660s','GTX 1660 Super','NVIDIA','turing',null,85.0,42.5,6,'GDDR6',192,336,1408,1785,125,'PCIe 3.0 x16',2019,229,95,1,'Legendary budget 1080p GPU with 14Gbps GDDR6 matching GTX 1660 Ti.',''],
+    ['gtx1660','GTX 1660','NVIDIA','turing',null,77.5,38.8,6,'GDDR5',192,192,1408,1785,120,'PCIe 3.0 x16',2019,219,85,0,'GDDR5 variant trailing the 1660 Super by ~10% due to lower memory bandwidth.',''],
+    ['gtx1650s','GTX 1650 Super','NVIDIA','turing',null,67.5,33.8,4,'GDDR6',128,192,1280,1725,100,'PCIe 3.0 x16',2019,159,75,0,'100W budget Turing GPU massively faster than the standard GTX 1650.',''],
+    ['gtx1650g6','GTX 1650 GDDR6','NVIDIA','turing',null,56.5,28.3,4,'GDDR6',128,192,896,1590,75,'PCIe 3.0 x16',2020,149,70,0,'75W slot-powered GPU with GDDR6 offering a modest bump over GDDR5 1650.',''],
+    ['gtx1650','GTX 1650','NVIDIA','turing',null,51.5,25.8,4,'GDDR5',128,128,896,1665,75,'PCIe 3.0 x16',2019,149,65,0,'Popular 75W OEM upgrade card requiring no external PCIe power cable.',''],
+    ['gtx1630','GTX 1630','NVIDIA','turing',null,34.0,17.0,4,'GDDR6',64,96,512,1785,75,'PCIe 3.0 x16',2022,149,55,0,'Ultra-low-end 64-bit Turing card best avoided for modern 3D gaming.',''],
+
+    // RDNA 1 (5 Legacy)
+    ['rx5700xt','RX 5700 XT','AMD','rdna1',null,125.0,63.0,8,'GDDR6',256,448,2560,1905,225,'PCIe 4.0 x16',2019,399,140,1,'Used-market raster bargain: beats RTX 3060 12GB at ~$140, though lacks mesh shaders/RT.',''],
+    ['rx5700','RX 5700','AMD','rdna1',null,110.5,55.5,8,'GDDR6',256,448,2304,1725,180,'PCIe 4.0 x16',2019,349,125,0,'180W RDNA 1 GPU with full 256-bit bus and 8GB GDDR6.',''],
+    ['rx5600xt','RX 5600 XT*','AMD','rdna1',null,100.0,50.0,6,'GDDR6',192,336,2304,1560,150,'PCIe 4.0 x16',2020,279,110,0,'150W 6GB RDNA 1 card matching the RTX 2060 in raster performance.',''],
+    ['rx5500xt8','RX 5500 XT 8GB*','AMD','rdna1',null,72.0,35.5,8,'GDDR6',128,224,1408,1845,130,'PCIe 4.0 x8',2019,199,90,0,'8GB entry RDNA 1 card using x8 PCIe lanes.',''],
+    ['rx5500xt4','RX 5500 XT 4GB*','AMD','rdna1',null,67.0,32.5,4,'GDDR6',128,224,1408,1845,130,'PCIe 4.0 x8',2019,169,75,0,'4GB variant that suffers noticeably on PCIe 3.0 motherboards when VRAM overflows.',''],
+
+    // Vega / Polaris (7 Legacy)
+    ['radeonvii','Radeon VII','AMD','vega_polaris',null,114.0,57.0,16,'HBM2',4096,1024,3840,1750,300,'PCIe 3.0 x16',2019,699,220,1,'Exotic 7nm Vega card with 16GB HBM2 and 1 TB/s memory bandwidth.',''],
+    ['vega64','RX Vega 64','AMD','vega_polaris',null,94.0,46.5,8,'HBM2',2048,484,4096,1546,295,'PCIe 3.0 x16',2017,499,115,0,'Power-hungry HBM2 Vega flagship still edging past the RTX 3050 in raw raster.',''],
+    ['vega56','RX Vega 56','AMD','vega_polaris',null,84.0,42.0,8,'HBM2',2048,410,3584,1471,210,'PCIe 3.0 x16',2017,399,95,0,'8GB HBM2 card that was famously strong when undervolted and overclocked.',''],
+    ['rx590','RX 590*','AMD','vega_polaris',null,68.5,33.5,8,'GDDR5',256,256,2304,1545,225,'PCIe 3.0 x16',2018,279,80,0,'12nm clock-pushed Polaris refresh with 8GB VRAM.',''],
+    ['rx580','RX 580 8GB*','AMD','vega_polaris',null,61.5,30.5,8,'GDDR5',256,256,2304,1340,185,'PCIe 3.0 x16',2017,229,65,1,'Ultra-cheap $65 used 8GB Polaris legend still viable for eSports and older AAA titles.',''],
+    ['rx570','RX 570 4GB*','AMD','vega_polaris',null,53.5,26.5,4,'GDDR5',256,224,2048,1244,150,'PCIe 3.0 x16',2017,169,50,0,'Former budget king; 4GB VRAM limits modern texture settings.',''],
+    ['rx560','RX 560 4GB*','AMD','vega_polaris',null,31.5,15.5,4,'GDDR5',128,112,1024,1275,75,'PCIe 3.0 x8',2017,99,40,0,'Entry-level 75W Polaris card suited only for light eSports titles.',''],
+
+    // Pascal / Other (13 Legacy)
+    ['gtx1080ti','GTX 1080 Ti','NVIDIA','pascal_other',null,110.5,62.5,11,'GDDR5X',352,484,3584,1582,250,'PCIe 3.0 x16',2017,699,165,1,'All-time great Pascal flagship with 11GB GDDR5X and 352-bit bus rivaling RTX 3060 12GB.','Pure Raster mode: 62.5 FPS reflecting broader raster parity with RTX 3060 12GB.'],
+    ['gtx1080','GTX 1080','NVIDIA','pascal_other',null,90.0,50.5,8,'GDDR5X',256,320,2560,1733,180,'PCIe 3.0 x16',2016,599,120,1,'180W Pascal high-end card that still comfortably outperforms the RTX 3050 in raster.','Pure Raster mode: 50.5 FPS reflecting broader raster advantage over RTX 3050.'],
+    ['gtx1070ti','GTX 1070 Ti','NVIDIA','pascal_other',null,85.7,48.2,8,'GDDR5',256,256,2432,1683,180,'PCIe 3.0 x16',2017,449,105,1,'256-bit/64-ROP Pascal card beating the RTX 3050 in broader raster suites despite TH 2022–24 Medium ordering.','Pure Raster mode: 48.2 FPS (+3.7 vs RTX 3050); switch to Strict TH for exact 1080p Medium ordering.'],
+    ['gtx1070','GTX 1070','NVIDIA','pascal_other',null,74.5,41.0,8,'GDDR5',256,256,1920,1683,150,'PCIe 3.0 x16',2016,379,90,0,'150W 8GB Pascal card still offering strong value under $100 for 1080p gaming.',''],
+    ['r9furyx','R9 Fury X','AMD','pascal_other',null,63.5,31.5,4,'HBM',4096,512,4096,1050,275,'PCIe 3.0 x16',2015,649,95,0,'Liquid-cooled Fiji flagship with first-gen 4GB HBM; VRAM capacity holds it back today.',''],
+    ['gtx980ti','GTX 980 Ti','NVIDIA','pascal_other',null,62.5,33.0,6,'GDDR5',384,336,2816,1075,250,'PCIe 3.0 x16',2015,649,85,0,'Maxwell flagship with 384-bit bus and huge overclocking headroom.',''],
+    ['gtx10606','GTX 1060 6GB','NVIDIA','pascal_other',null,57.5,29.5,6,'GDDR5',192,192,1280,1708,120,'PCIe 3.0 x16',2016,249,65,1,'Most popular Steam GPU of its era; 120W and 6GB VRAM keep it usable for light 1080p.',''],
+    ['gtx980','GTX 980','NVIDIA','pascal_other',null,53.5,27.0,4,'GDDR5',256,224,2048,1216,165,'PCIe 3.0 x16',2014,549,65,0,'2014 Maxwell high-end GPU now limited by 4GB VRAM.',''],
+    ['gtx10603','GTX 1060 3GB','NVIDIA','pascal_other',null,52.5,26.0,3,'GDDR5',192,192,1152,1708,120,'PCIe 3.0 x16',2016,199,50,0,'Cut-down 1060 with fewer cores and only 3GB VRAM.',''],
+    ['r9390','R9 390*','AMD','pascal_other',null,51.0,25.5,8,'GDDR5',512,384,2560,1000,275,'PCIe 3.0 x16',2015,329,65,0,'8GB 512-bit Hawaii refresh with high 275W power draw.',''],
+    ['gtx970','GTX 970','NVIDIA','pascal_other',null,49.5,24.8,4,'GDDR5',256,224,1664,1178,145,'PCIe 3.0 x16',2014,329,55,0,'Classic Maxwell card with the infamous 3.5GB + 0.5GB memory segmentation.',''],
+    ['gtx1050ti','GTX 1050 Ti','NVIDIA','pascal_other',null,38.0,19.0,4,'GDDR5',128,112,768,1392,75,'PCIe 3.0 x16',2016,139,55,0,'75W slot-powered Pascal favorite for older office PCs.',''],
+    ['gtx1050','GTX 1050*','NVIDIA','pascal_other',null,29.5,14.8,2,'GDDR5',128,112,640,1455,75,'PCIe 3.0 x16',2016,109,40,0,'2GB entry-level Pascal card suited for older/indie games only.','']
+  ];
+
+  function calcRecPsu(tdp) {
+    if (tdp >= 500) return '1000W';
+    if (tdp >= 400) return '850W';
+    if (tdp >= 300) return '750W';
+    if (tdp >= 220) return '650W';
+    if (tdp >= 150) return '550W';
+    return '450W';
+  }
+
+  const GPUS = RAW_GPUS.map(r => {
+    const [id, name, vendor, arch, directFps, medFps, aggFps, vram, memType, bus, bw, cores, boost, tdp, pcie, year, msrp, used, key, desc, note] = r;
+    const isDirect = directFps !== null;
+    let piecewiseFps = directFps;
+    let globalFps = directFps;
+    if (!isDirect) {
+      if (vendor === 'NVIDIA') piecewiseFps = interp(NV_ANCHORS, medFps);
+      else if (vendor === 'AMD') piecewiseFps = interp(AMD_ANCHORS, medFps);
+      else piecewiseFps = (interp(NV_ANCHORS, medFps) + interp(AMD_ANCHORS, medFps)) / 2;
+
+      if (id === 'rx7900gre') globalFps = 134.9;
+      else if (id === 'rtx308012') globalFps = 115.5;
+      else globalFps = medFps * 0.5;
+    }
+    const aggregateFps = isDirect ? directFps : (aggFps !== null ? aggFps : piecewiseFps);
+    const reducedLanes = /x8|x4/.test(pcie);
+    return {
+      id, name, vendor, arch, isDirect, directFps, medFps,
+      fpsMap: {
+        aggregate: +aggregateFps.toFixed(1),
+        piecewise: +piecewiseFps.toFixed(1),
+        global: +globalFps.toFixed(1)
+      },
+      vram, memType, bus, bw, cores, boost, tdp,
+      recPsu: calcRecPsu(tdp),
+      pcie, reducedLanes, year, msrp, used, key: !!key, desc, note
+    };
+  });
+
+  const GPU_BY_ID = Object.fromEntries(GPUS.map(g => [g.id, g]));
+  const ARCH_BY_ID = Object.fromEntries(ARCHS.map(a => [a.id, a]));
+
+  function lsGet(k, fallback) {
+    try { const v = localStorage.getItem(k); return v !== null ? v : fallback; } catch { return fallback; }
+  }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, v); } catch {}
+  }
+
+  const state = {
+    view: 'scatter',
+    cal: 'aggregate',
+    vendors: new Set(['NVIDIA', 'AMD', 'Intel']),
+    source: 'all',
+    labels: 'all',
+    height: 680,
+    search: '',
+    hiddenArchs: new Set(),
+    baselineId: null,
+    compareIds: [],
+    favorites: new Set(JSON.parse(lsGet('gpu_favs_2026', '[]'))),
+    budget: 2500,
+    minVram: 0,
+    maxTdp: 999,
+    x16Only: false,
+    favOnly: false,
+    rankSort: 'fps',
+    priceBasis: 'used',
+    showPareto: true,
+    capX: true,
+    dark: lsGet('gpu_theme_2026', 'light') === 'dark',
+    hoveredId: null
+  };
+
+  function loadFromHash() {
+    try {
+      const h = location.hash.slice(1);
+      if (!h) return;
+      const p = new URLSearchParams(h);
+      if (p.get('v') && ['scatter','ranked','value'].includes(p.get('v'))) state.view = p.get('v');
+      if (p.get('c') && ['aggregate','piecewise','global'].includes(p.get('c'))) state.cal = p.get('c');
+      if (p.get('b') && GPU_BY_ID[p.get('b')]) state.baselineId = p.get('b');
+      if (p.get('cmp')) state.compareIds = p.get('cmp').split(',').filter(id => GPU_BY_ID[id]).slice(0, 4);
+      if (p.get('q')) state.search = p.get('q');
+      if (p.get('s') && ['all','direct','legacy'].includes(p.get('s'))) state.source = p.get('s');
+      if (p.get('bud')) state.budget = Math.max(50, Math.min(2500, +p.get('bud') || 2500));
+      if (p.get('vr')) state.minVram = +p.get('vr') || 0;
+      if (p.get('tdp')) state.maxTdp = +p.get('tdp') || 999;
+      if (p.get('x16') === '1') state.x16Only = true;
+    } catch {}
+  }
+
+  function encodeHash() {
+    const p = new URLSearchParams();
+    p.set('v', state.view);
+    p.set('c', state.cal);
+    if (state.baselineId) p.set('b', state.baselineId);
+    if (state.compareIds.length) p.set('cmp', state.compareIds.join(','));
+    if (state.search) p.set('q', state.search);
+    if (state.source !== 'all') p.set('s', state.source);
+    if (state.budget < 2500) p.set('bud', state.budget);
+    if (state.minVram > 0) p.set('vr', state.minVram);
+    if (state.maxTdp < 999) p.set('tdp', state.maxTdp);
+    if (state.x16Only) p.set('x16', '1');
+    return '#' + p.toString();
+  }
+
+  function getFps(g) { return g.fpsMap[state.cal]; }
+  function getColor(archId) {
+    const a = ARCH_BY_ID[archId];
+    return state.dark ? a.darkColor : a.color;
+  }
+
+  function getFilteredGpus() {
+    const q = state.search.trim().toLowerCase();
+    return GPUS.filter(g => {
+      if (!state.vendors.has(g.vendor)) return false;
+      if (state.source === 'direct' && !g.isDirect) return false;
+      if (state.source === 'legacy' && g.isDirect) return false;
+      if (state.hiddenArchs.has(g.arch)) return false;
+      if (g.used > state.budget) return false;
+      if (g.vram < state.minVram) return false;
+      if (g.tdp > state.maxTdp) return false;
+      if (state.x16Only && g.reducedLanes) return false;
+      if (state.favOnly && !state.favorites.has(g.id)) return false;
+      if (q) {
+        const hay = `${g.name} ${g.vendor} ${ARCH_BY_ID[g.arch].label} ${g.vram}gb ${g.memType} ${g.pcie} ${g.year}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  // ================= BULLETPROOF HOVER / TOOLTIP LIFECYCLE =================
+  const tooltipEl = document.getElementById('tooltip');
+
+  function clearHover() {
+    if (state.hoveredId !== null) {
+      state.hoveredId = null;
+      document.querySelectorAll('.gpu-node.dimmed, .gpu-node.highlighted').forEach(n => {
+        n.classList.remove('dimmed', 'highlighted');
+      });
+      const xhair = document.getElementById('yCrosshair');
+      if (xhair) xhair.setAttribute('opacity', '0');
+    }
+    tooltipEl.classList.remove('is-visible');
+    tooltipEl.setAttribute('aria-hidden', 'true');
+  }
+
+  function positionTooltip(clientX, clientY) {
+    const offset = 18;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const rect = tooltipEl.getBoundingClientRect();
+    const w = rect.width || 318;
+    const h = rect.height || 240;
+    let x = clientX + offset;
+    let y = clientY + offset;
+    if (x + w > vw - 10) x = clientX - w - offset;
+    if (x < 10) x = 10;
+    if (y + h > vh - 10) y = clientY - h - offset;
+    if (y < 10) y = 10;
+    tooltipEl.style.left = x + 'px';
+    tooltipEl.style.top = y + 'px';
+  }
+
+  function showHover(gpuId, clientX, clientY, yPixel) {
+    const g = GPU_BY_ID[gpuId];
+    if (!g) return clearHover();
+    const fps = getFps(g);
+    const fpsPer100 = (fps / g.used * 100).toFixed(1);
+    const eff = (fps / g.tdp * 100).toFixed(1);
+    const pctVsMsrp = Math.round(((g.used - g.msrp) / g.msrp) * 100);
+    const msrpBadge = pctVsMsrp <= 0 ? `<span style="color:#4ade80">${pctVsMsrp}% vs MSRP</span>` : `<span style="color:#f87171">+${pctVsMsrp}% vs MSRP</span>`;
+
+    let baseLineHtml = '';
+    if (state.baselineId && GPU_BY_ID[state.baselineId]) {
+      const b = GPU_BY_ID[state.baselineId];
+      const bf = getFps(b);
+      const diff = ((fps / bf - 1) * 100).toFixed(1);
+      const sign = diff > 0 ? '+' : '';
+      const col = diff >= 0 ? '#4ade80' : '#f87171';
+      baseLineHtml = `<div style="margin-bottom:5px;font-weight:700;color:${col};">${g.id === b.id ? 'Active 100% Baseline' : `${sign}${diff}% vs ${b.name} (${bf} FPS)`}</div>`;
+    }
+
+    if (state.hoveredId !== gpuId) {
+      state.hoveredId = gpuId;
+      const nodes = document.querySelectorAll('.gpu-node');
+      nodes.forEach(n => {
+        if (n.dataset.gpuId === gpuId) {
+          n.classList.add('highlighted');
+          n.classList.remove('dimmed');
+        } else {
+          n.classList.add('dimmed');
+          n.classList.remove('highlighted');
+        }
+      });
+
+      tooltipEl.innerHTML = `
+        <div class="tt-head">
+          <span class="tt-name">${g.name}</span>
+          <span class="tt-fps">${fps} FPS</span>
+        </div>
+        <div class="tt-sub">${g.vendor} · ${ARCH_BY_ID[g.arch].label} (${g.year}) · ${g.isDirect ? 'Direct 2026' : 'Scaled from Older Chart'}</div>
+        ${baseLineHtml}
+        <div class="tt-grid">
+          <div><div class="tt-k">VRAM &amp; Bus</div><div class="tt-v">${g.vram}GB ${g.memType} · ${g.bus}-bit</div></div>
+          <div><div class="tt-k">Bandwidth</div><div class="tt-v">${g.bw} GB/s</div></div>
+          <div><div class="tt-k">Cores / Boost</div><div class="tt-v">${g.cores.toLocaleString()} · ${g.boost} MHz</div></div>
+          <div><div class="tt-k">TDP / Rec. PSU</div><div class="tt-v">${g.tdp}W · ${g.recPsu}</div></div>
+          <div><div class="tt-k">PCIe Interface</div><div class="tt-v" style="color:${g.reducedLanes ? '#fbbf24' : '#f8fafc'}">${g.pcie}${g.reducedLanes ? ' ⚠' : ''}</div></div>
+          <div><div class="tt-k">Efficiency</div><div class="tt-v">${eff} FPS/100W</div></div>
+          <div><div class="tt-k">Launch MSRP</div><div class="tt-v">$${g.msrp.toLocaleString()}</div></div>
+          <div><div class="tt-k">Est. Used (Dec '26)</div><div class="tt-v">$${g.used.toLocaleString()} (${msrpBadge})</div></div>
+        </div>
+        <div style="font-size:0.72rem;font-weight:700;color:#93c5fd;margin-bottom:4px;">Used Value: ${fpsPer100} FPS / $100 · $${(g.used / fps).toFixed(2)} / FPS</div>
+        <div class="tt-desc">${g.desc}</div>
+        ${g.note ? `<div class="tt-note">${g.note}</div>` : ''}
+      `;
+    }
+
+    const xhair = document.getElementById('yCrosshair');
+    if (xhair && typeof yPixel === 'number') {
+      xhair.setAttribute('transform', `translate(0, ${yPixel})`);
+      const txt = xhair.querySelector('text');
+      if (txt) txt.textContent = `${fps}`;
+      xhair.setAttribute('opacity', '1');
+    }
+
+    tooltipEl.classList.add('is-visible');
+    tooltipEl.setAttribute('aria-hidden', 'false');
+    positionTooltip(clientX, clientY);
+  }
+
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    const hit = e.target && e.target.closest ? e.target.closest('[data-gpu-id]') : null;
+    if (!hit) { clearHover(); return; }
+    const id = hit.getAttribute('data-gpu-id');
+    const yAttr = hit.getAttribute('data-y');
+    showHover(id, e.clientX, e.clientY, yAttr !== null ? +yAttr : undefined);
+  });
+  document.addEventListener('pointerleave', clearHover);
+  document.documentElement.addEventListener('mouseleave', clearHover);
+  window.addEventListener('blur', clearHover);
+  window.addEventListener('scroll', clearHover, true);
+  document.addEventListener('visibilitychange', clearHover);
+  document.addEventListener('pointerdown', clearHover);
+
+  // ================= SUMMARY RIBBON & INSPECTOR =================
+  function renderSummary(list) {
+    document.getElementById('statCount').textContent = `${list.length} / ${GPUS.length}`;
+    if (state.baselineId && GPU_BY_ID[state.baselineId]) {
+      const b = GPU_BY_ID[state.baselineId];
+      document.getElementById('statBaseline').textContent = `Baseline: ${b.name} (${getFps(b)} FPS)`;
+    } else {
+      document.getElementById('statBaseline').textContent = 'Click any GPU to set 100% baseline';
+    }
+
+    if (!list.length) {
+      document.getElementById('statBestVal').textContent = '—';
+      document.getElementById('statBestEff').textContent = '—';
+      document.getElementById('statMedian').textContent = '—';
+      return;
+    }
+
+    let bestVal = list[0], bestEff = list[0];
+    for (const g of list) {
+      if (getFps(g) / g.used > getFps(bestVal) / bestVal.used) bestVal = g;
+      if (getFps(g) / g.tdp > getFps(bestEff) / bestEff.tdp) bestEff = g;
+    }
+    const prices = list.map(g => g.used).sort((a, b) => a - b);
+    const med = prices[Math.floor(prices.length / 2)];
+
+    document.getElementById('statBestVal').textContent = bestVal.name;
+    document.getElementById('statBestValSub').textContent = `${(getFps(bestVal) / bestVal.used * 100).toFixed(1)} FPS/$100 · $${bestVal.used} used`;
+    document.getElementById('statBestEff').textContent = bestEff.name;
+    document.getElementById('statBestEffSub').textContent = `${(getFps(bestEff) / bestEff.tdp * 100).toFixed(1)} FPS/100W · ${bestEff.tdp}W`;
+    document.getElementById('statMedian').textContent = `$${med.toLocaleString()}`;
+    document.getElementById('statMedianSub').textContent = `Range: $${prices[0]} – $${prices[prices.length - 1].toLocaleString()}`;
+  }
+
+  function renderInspector() {
+    const el = document.getElementById('inspector');
+    if (!state.baselineId || !GPU_BY_ID[state.baselineId]) {
+      el.classList.remove('open');
+      el.innerHTML = '';
+      return;
+    }
+    const g = GPU_BY_ID[state.baselineId];
+    const fps = getFps(g);
+    const pctVsMsrp = Math.round(((g.used - g.msrp) / g.msrp) * 100);
+    const inCmp = state.compareIds.includes(g.id);
+    const isFav = state.favorites.has(g.id);
+
+    el.classList.add('open');
+    el.innerHTML = `
+      <div class="inspector-top">
+        <div class="inspector-title">
+          <span class="legend-dot" style="background:${getColor(g.arch)};width:11px;height:11px;"></span>
+          <h2>${g.name}</h2>
+          <span class="chip">${fps} FPS (100% Baseline)</span>
+          <span class="chip ${pctVsMsrp <= 0 ? 'good' : 'bad'}">$${g.used} Used (${pctVsMsrp <= 0 ? pctVsMsrp : '+' + pctVsMsrp}% vs $${g.msrp} MSRP)</span>
+          <span class="chip ${g.reducedLanes ? 'warn' : ''}">${g.pcie}${g.reducedLanes ? ' · PCIe 3.0 Advisory' : ''}</span>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn btn-sm ${isFav ? 'active' : ''}" id="inspFav">${isFav ? '★ Shortlisted' : '☆ Shortlist'}</button>
+          <button class="btn btn-sm ${inCmp ? 'active' : ''}" id="inspCmp">${inCmp ? '✓ In Compare' : '+ Compare'}</button>
+          <button class="btn btn-sm" id="inspClose">Clear Baseline ✕</button>
+        </div>
+      </div>
+      <p class="inspector-desc">${g.desc}${g.note ? ` <strong>Note:</strong> ${g.note}` : ''}</p>
+      <div class="spec-grid">
+        <div class="spec-box"><div class="spec-k">Architecture</div><div class="spec-v">${ARCH_BY_ID[g.arch].label} (${g.year})</div></div>
+        <div class="spec-box"><div class="spec-k">VRAM</div><div class="spec-v">${g.vram}GB ${g.memType}</div></div>
+        <div class="spec-box"><div class="spec-k">Bus / Bandwidth</div><div class="spec-v">${g.bus}-bit · ${g.bw} GB/s</div></div>
+        <div class="spec-box"><div class="spec-k">Cores / Boost</div><div class="spec-v">${g.cores.toLocaleString()} · ${g.boost} MHz</div></div>
+        <div class="spec-box"><div class="spec-k">TDP / Rec. PSU</div><div class="spec-v">${g.tdp}W · ${g.recPsu}</div></div>
+        <div class="spec-box"><div class="spec-k">Efficiency</div><div class="spec-v">${(fps / g.tdp * 100).toFixed(1)} FPS / 100W</div></div>
+        <div class="spec-box"><div class="spec-k">Used Value</div><div class="spec-v">${(fps / g.used * 100).toFixed(1)} FPS / $100</div></div>
+        <div class="spec-box"><div class="spec-k">Cost per FPS</div><div class="spec-v">$${(g.used / fps).toFixed(2)} / FPS</div></div>
+      </div>
+    `;
+    document.getElementById('inspClose').onclick = () => { state.baselineId = null; render(); };
+    document.getElementById('inspCmp').onclick = () => toggleCompare(g.id);
+    document.getElementById('inspFav').onclick = () => toggleFavorite(g.id);
+  }
+
+  // ================= SCATTER CHART (SVG) =================
+  function renderScatter(list) {
+    const wrap = document.getElementById('scatterWrap');
+    const width = Math.max(620, Math.floor(wrap.clientWidth || 1100));
+    const height = state.height;
+    const margin = { top: 22, right: 20, bottom: 26, left: 46 };
+    const plotW = width - margin.left - margin.right;
+    const plotH = height - margin.top - margin.bottom;
+
+    const activeArchs = ARCHS.filter(a => list.some(g => g.arch === a.id));
+    if (!activeArchs.length) {
+      wrap.innerHTML = `<div style="padding:48px;text-align:center;color:var(--text-soft);">No GPUs match the current filters. Try resetting Smart Filters or enabling more producers.</div>`;
+      return;
+    }
+
+    const totalWeight = activeArchs.reduce((s, a) => s + a.weight, 0);
+    const colCenters = {};
+    let accX = margin.left;
+    for (const a of activeArchs) {
+      const cw = (a.weight / totalWeight) * plotW;
+      colCenters[a.id] = { cx: accX + cw * 0.42, cw, left: accX, right: accX + cw };
+      accX += cw;
+    }
+
+    const maxFps = 220;
+    const yScale = fps => margin.top + plotH - (fps / maxFps) * plotH;
+
+    let svg = `<svg id="activeSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`;
+    svg += `<rect width="${width}" height="${height}" fill="${state.dark ? '#111827' : '#ffffff'}" />`;
+
+    for (let f = 0; f <= maxFps; f += 20) {
+      const y = yScale(f);
+      svg += `<line x1="${margin.left}" y1="${y}" x2="${width - margin.right}" y2="${y}" stroke="${state.dark ? '#1e293b' : '#e2e8f0'}" stroke-width="1" />`;
+      svg += `<text x="${margin.left - 8}" y="${y + 3.5}" text-anchor="end" font-size="10" fill="${state.dark ? '#94a3b8' : '#64748b'}">${f}</text>`;
+    }
+    svg += `<text x="13" y="${margin.top + plotH / 2}" transform="rotate(-90 13 ${margin.top + plotH / 2})" text-anchor="middle" font-size="11" font-weight="700" fill="${state.dark ? '#cbd5e1' : '#334155'}">1080p Raster FPS</text>`;
+
+    for (const a of activeArchs) {
+      const c = colCenters[a.id];
+      svg += `<line x1="${c.cx}" y1="${margin.top}" x2="${c.cx}" y2="${margin.top + plotH}" stroke="${state.dark ? '#1e293b' : '#f1f5f9'}" stroke-dasharray="3 3" />`;
+      svg += `<text x="${c.cx}" y="${height - 7}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${getColor(a.id)}">${a.label}</text>`;
+    }
+
+    if (state.baselineId && GPU_BY_ID[state.baselineId]) {
+      const bf = getFps(GPU_BY_ID[state.baselineId]);
+      const by = yScale(bf);
+      svg += `<line x1="${margin.left}" y1="${by}" x2="${width - margin.right}" y2="${by}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5 4" />`;
+      svg += `<rect x="${width - margin.right - 148}" y="${by - 16}" width="146" height="15" rx="4" fill="#2563eb" />`;
+      svg += `<text x="${width - margin.right - 75}" y="${by - 5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">100%: ${GPU_BY_ID[state.baselineId].name} (${bf})</text>`;
+    }
+
+    const minLabelGap = 11.2;
+    for (const a of activeArchs) {
+      const col = colCenters[a.id];
+      const items = list.filter(g => g.arch === a.id).sort((x, y) => getFps(y) - getFps(x));
+      const color = getColor(a.id);
+
+      const positioned = items.map((g, idx) => {
+        const y = yScale(getFps(g));
+        let dx = 0;
+        if (idx > 0 && Math.abs(y - yScale(getFps(items[idx - 1]))) < 7) {
+          dx = (idx % 2 === 0 ? -4.5 : 4.5);
+        }
+        return { g, x: col.cx + dx, y };
+      });
+
+      const rightLabels = [];
+      const leftLabels = [];
+      positioned.forEach((p, idx) => {
+        const showLabel = state.labels === 'all' || (state.labels === 'key' && (p.g.key || p.g.id === state.baselineId || state.compareIds.includes(p.g.id)));
+        if (!showLabel) return;
+        const side = (idx % 2 === 1 && activeArchs.length > 1 && col.cx > margin.left + 75) ? 'left' : 'right';
+        const target = side === 'right' ? rightLabels : leftLabels;
+        target.push({ ...p, ly: p.y, side });
+      });
+
+      for (const arr of [rightLabels, leftLabels]) {
+        for (let i = 1; i < arr.length; i++) {
+          if (arr[i].ly - arr[i - 1].ly < minLabelGap) arr[i].ly = arr[i - 1].ly + minLabelGap;
+        }
+        for (let i = arr.length - 1; i >= 0; i--) {
+          const maxY = margin.top + plotH - 4;
+          if (arr[i].ly > maxY) arr[i].ly = maxY;
+          if (i > 0 && arr[i].ly - arr[i - 1].ly < minLabelGap) arr[i - 1].ly = arr[i].ly - minLabelGap;
+        }
+      }
+
+      const labelMap = new Map();
+      for (const l of [...rightLabels, ...leftLabels]) labelMap.set(l.g.id, l);
+
+      for (const p of positioned) {
+        const { g, x, y } = p;
+        const isBase = g.id === state.baselineId;
+        const inCmp = state.compareIds.includes(g.id);
+        const lbl = labelMap.get(g.id);
+        const r = isBase ? 5.2 : (inCmp ? 4.8 : 3.8);
+
+        svg += `<g class="gpu-node" data-gpu-id="${g.id}" data-y="${y.toFixed(1)}">`;
+        if (lbl) {
+          const lx = lbl.side === 'right' ? col.cx + 12 : col.cx - 12;
+          if (Math.abs(lbl.ly - y) > 2.2) {
+            const midX = lbl.side === 'right' ? x + 6 : x - 6;
+            svg += `<polyline class="leader-line" points="${x.toFixed(1)},${y.toFixed(1)} ${midX.toFixed(1)},${lbl.ly.toFixed(1)} ${lx.toFixed(1)},${lbl.ly.toFixed(1)}" />`;
+          } else {
+            svg += `<line class="leader-line" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${lbl.ly.toFixed(1)}" />`;
+          }
+          const anchor = lbl.side === 'right' ? 'start' : 'end';
+          const tx = lbl.side === 'right' ? lx + 2 : lx - 2;
+          const prefix = state.favorites.has(g.id) ? '★ ' : '';
+          svg += `<text class="gpu-label" x="${tx.toFixed(1)}" y="${(lbl.ly + 3.2).toFixed(1)}" text-anchor="${anchor}">${prefix}${g.name}</text>`;
+        }
+
+        if (g.isDirect) {
+          svg += `<circle class="gpu-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${color}" stroke="${isBase ? '#2563eb' : (state.dark ? '#0b1120' : '#ffffff')}" stroke-width="${isBase ? 2 : 1.2}" />`;
+        } else {
+          svg += `<circle class="gpu-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${state.dark ? '#111827' : '#ffffff'}" stroke="${color}" stroke-width="2" />`;
+        }
+        svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="transparent" />`;
+        svg += `</g>`;
+      }
+    }
+
+    svg += `<g id="yCrosshair" opacity="0" style="pointer-events:none;">
+      <line x1="${margin.left}" y1="0" x2="${width - margin.right}" y2="0" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3 3" />
+      <rect x="2" y="-8" width="38" height="16" rx="4" fill="#2563eb" />
+      <text x="21" y="3.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">0</text>
+    </g>`;
+
+    svg += `</svg>`;
+    wrap.innerHTML = svg;
+
+    wrap.querySelectorAll('.gpu-node').forEach(node => {
+      node.addEventListener('click', (e) => {
+        const id = node.getAttribute('data-gpu-id');
+        if (e.shiftKey) toggleCompare(id);
+        else { state.baselineId = state.baselineId === id ? null : id; render(); }
+      });
+    });
+
+    renderArchLegend('archLegend');
+  }
+
+  function renderArchLegend(containerId) {
+    const el = document.getElementById(containerId);
+    const pills = ARCHS.map(a => {
+      const dim = state.hiddenArchs.has(a.id) ? 'dim' : '';
+      return `<button class="legend-pill ${dim}" data-arch="${a.id}"><span class="legend-dot" style="background:${getColor(a.id)}"></span>${a.label}</button>`;
+    }).join('');
+    el.innerHTML = pills + `<div class="legend-meta"><span><span class="dot-sample solid"></span>Direct 2026</span><span><span class="dot-sample hollow"></span>Older GPU (Scaled)</span><span>* Factory OC</span></div>`;
+    el.querySelectorAll('[data-arch]').forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.getAttribute('data-arch');
+        if (state.hiddenArchs.has(id)) state.hiddenArchs.delete(id);
+        else state.hiddenArchs.add(id);
+        render();
+      };
+    });
+  }
+
+  // ================= RANKED LIST VIEW =================
+  function renderRanked(list) {
+    const el = document.getElementById('rankedList');
+    if (!list.length) {
+      el.innerHTML = `<div style="padding:36px;text-align:center;color:var(--text-soft);">No GPUs match the current filters.</div>`;
+      return;
+    }
+    const sorted = [...list].sort((a, b) => {
+      if (state.rankSort === 'used') return a.used - b.used;
+      if (state.rankSort === 'msrp') return a.msrp - b.msrp;
+      if (state.rankSort === 'value') return (getFps(b) / b.used) - (getFps(a) / a.used);
+      if (state.rankSort === 'eff') return (getFps(b) / b.tdp) - (getFps(a) / a.tdp);
+      return getFps(b) - getFps(a);
+    });
+
+    const maxFps = Math.max(...sorted.map(getFps), 1);
+    const baseFps = state.baselineId && GPU_BY_ID[state.baselineId] ? getFps(GPU_BY_ID[state.baselineId]) : null;
+
+    let html = `<div class="rank-row rank-header">
+      <div>#</div><div>GPU</div><div>1080p Raster FPS</div><div>VRAM</div>
+      <div class="hide-sm">PCIe</div><div class="hide-md">MSRP</div>
+      <div>Used</div><div class="hide-md">FPS/$100</div><div class="hide-sm">Actions</div>
+    </div>`;
+
+    sorted.forEach((g, i) => {
+      const fps = getFps(g);
+      const pct = (fps / maxFps * 100).toFixed(1);
+      const rel = baseFps ? ` (${Math.round(fps / baseFps * 100)}%)` : '';
+      const val = (fps / g.used * 100).toFixed(1);
+      const isBase = g.id === state.baselineId;
+      const inCmp = state.compareIds.includes(g.id);
+      const isFav = state.favorites.has(g.id);
+
+      html += `<div class="rank-row ${isBase ? 'is-baseline' : ''}" data-rank-id="${g.id}">
+        <div style="font-weight:800;color:var(--text-soft);">${i + 1}</div>
+        <div>
+          <span class="legend-dot" style="display:inline-block;background:${getColor(g.arch)};margin-right:5px;"></span>
+          <strong>${g.name}</strong>
+          <div style="font-size:0.68rem;color:var(--text-soft);">${ARCH_BY_ID[g.arch].label} · ${g.tdp}W</div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:0.72rem;font-weight:700;margin-bottom:2px;">
+            <span>${fps} FPS${rel}</span>
+            <span style="color:var(--text-soft);font-weight:600;">${g.isDirect ? '2026' : 'Scaled'}</span>
+          </div>
+          <div class="rank-bar-bg"><div class="rank-bar-fill" style="width:${pct}%;background:${getColor(g.arch)};"></div></div>
+        </div>
+        <div><strong>${g.vram}GB</strong></div>
+        <div class="hide-sm"><span class="chip ${g.reducedLanes ? 'warn' : ''}" style="font-size:0.67rem;">${g.pcie.replace('PCIe ', '')}</span></div>
+        <div class="hide-md" style="color:var(--text-soft);">$${g.msrp}</div>
+        <div><strong>$${g.used}</strong></div>
+        <div class="hide-md" style="font-weight:700;color:var(--good);">${val}</div>
+        <div class="hide-sm" style="display:flex;gap:4px;">
+          <button class="btn btn-sm ${isFav ? 'active' : ''}" data-fav="${g.id}" title="Shortlist">★</button>
+          <button class="btn btn-sm ${inCmp ? 'active' : ''}" data-cmp="${g.id}" title="Compare">${inCmp ? '✓' : '+'}</button>
+        </div>
+      </div>`;
+    });
+
+    el.innerHTML = html;
+    el.querySelectorAll('[data-rank-id]').forEach(row => {
+      row.addEventListener('click', (e) => {
+        if (e.target.closest('[data-fav]') || e.target.closest('[data-cmp]')) return;
+        const id = row.getAttribute('data-rank-id');
+        if (e.shiftKey) toggleCompare(id);
+        else { state.baselineId = state.baselineId === id ? null : id; render(); }
+      });
+    });
+    el.querySelectorAll('[data-fav]').forEach(b => b.onclick = (e) => { e.stopPropagation(); toggleFavorite(b.getAttribute('data-fav')); });
+    el.querySelectorAll('[data-cmp]').forEach(b => b.onclick = (e) => { e.stopPropagation(); toggleCompare(b.getAttribute('data-cmp')); });
+  }
+
+  // ================= VALUE MATRIX (PRICE VS FPS) =================
+  function renderValue(list) {
+    const wrap = document.getElementById('valueWrap');
+    const width = Math.max(620, Math.floor(wrap.clientWidth || 1100));
+    const height = 560;
+    const margin = { top: 24, right: 24, bottom: 42, left: 52 };
+    const plotW = width - margin.left - margin.right;
+    const plotH = height - margin.top - margin.bottom;
+
+    const getPrice = g => state.priceBasis === 'used' ? g.used : g.msrp;
+    const visible = list.filter(g => !state.capX || getPrice(g) <= 800);
+    if (!visible.length) {
+      wrap.innerHTML = `<div style="padding:48px;text-align:center;color:var(--text-soft);">No GPUs in this price range. Try disabling "Cap X-Axis ≤ $800" or adjusting filters.</div>`;
+      return;
+    }
+
+    const maxPrice = state.capX ? 800 : Math.ceil(Math.max(...visible.map(getPrice), 500) / 200) * 200;
+    const maxFps = Math.ceil(Math.max(...visible.map(getFps), 100) / 20) * 20;
+    const xScale = p => margin.left + (p / maxPrice) * plotW;
+    const yScale = f => margin.top + plotH - (f / maxFps) * plotH;
+
+    let svg = `<svg id="activeSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`;
+    svg += `<rect width="${width}" height="${height}" fill="${state.dark ? '#111827' : '#ffffff'}" />`;
+
+    for (let f = 0; f <= maxFps; f += 20) {
+      const y = yScale(f);
+      svg += `<line x1="${margin.left}" y1="${y}" x2="${width - margin.right}" y2="${y}" stroke="${state.dark ? '#1e293b' : '#e2e8f0'}" />`;
+      svg += `<text x="${margin.left - 8}" y="${y + 3.5}" text-anchor="end" font-size="10" fill="${state.dark ? '#94a3b8' : '#64748b'}">${f}</text>`;
+    }
+    const xStep = maxPrice <= 800 ? 100 : 250;
+    for (let p = 0; p <= maxPrice; p += xStep) {
+      const x = xScale(p);
+      svg += `<line x1="${x}" y1="${margin.top}" x2="${x}" y2="${margin.top + plotH}" stroke="${state.dark ? '#1e293b' : '#f1f5f9'}" />`;
+      svg += `<text x="${x}" y="${height - 20}" text-anchor="middle" font-size="10" fill="${state.dark ? '#94a3b8' : '#64748b'}">$${p}</text>`;
+    }
+    svg += `<text x="${margin.left + plotW / 2}" y="${height - 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${state.dark ? '#cbd5e1' : '#334155'}">${state.priceBasis === 'used' ? 'Estimated Used Price (Dec 2026, USD)' : 'Launch MSRP (USD)'}</text>`;
+    svg += `<text x="14" y="${margin.top + plotH / 2}" transform="rotate(-90 14 ${margin.top + plotH / 2})" text-anchor="middle" font-size="11" font-weight="700" fill="${state.dark ? '#cbd5e1' : '#334155'}">1080p Raster FPS</text>`;
+
+    for (const rate of [20, 35, 50]) {
+      const endP = Math.min(maxPrice, (maxFps / rate) * 100);
+      const endF = (endP / 100) * rate;
+      svg += `<line x1="${xScale(0)}" y1="${yScale(0)}" x2="${xScale(endP)}" y2="${yScale(endF)}" stroke="${state.dark ? '#334155' : '#cbd5e1'}" stroke-dasharray="4 4" />`;
+      svg += `<text x="${xScale(endP) - 4}" y="${yScale(endF) + 12}" text-anchor="end" font-size="9.5" font-weight="700" fill="${state.dark ? '#64748b' : '#94a3b8'}">${rate} FPS/$100</text>`;
+    }
+
+    if (state.showPareto) {
+      const byPrice = [...visible].sort((a, b) => getPrice(a) - getPrice(b) || getFps(b) - getFps(a));
+      const frontier = [];
+      let best = -1;
+      for (const g of byPrice) {
+        if (getFps(g) > best) { best = getFps(g); frontier.push(g); }
+      }
+      if (frontier.length > 1) {
+        const pts = frontier.map(g => `${xScale(getPrice(g)).toFixed(1)},${yScale(getFps(g)).toFixed(1)}`).join(' ');
+        svg += `<polyline points="${pts}" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 3" opacity="0.85" />`;
+      }
+    }
+
+    for (const g of visible) {
+      const x = xScale(getPrice(g));
+      const y = yScale(getFps(g));
+      const color = getColor(g.arch);
+      const isBase = g.id === state.baselineId;
+      svg += `<g class="gpu-node" data-gpu-id="${g.id}" data-y="${y.toFixed(1)}">`;
+      if (g.key || isBase || state.compareIds.includes(g.id)) {
+        svg += `<text class="gpu-label" x="${(x + 6).toFixed(1)}" y="${(y + 3).toFixed(1)}">${g.name}</text>`;
+      }
+      svg += `<circle class="gpu-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isBase ? 5.5 : 4.2}" fill="${g.isDirect ? color : (state.dark ? '#111827' : '#ffffff')}" stroke="${g.isDirect ? (state.dark ? '#0b1120' : '#ffffff') : color}" stroke-width="${g.isDirect ? 1.2 : 2}" />`;
+      svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="transparent" />`;
+      svg += `</g>`;
+    }
+
+    svg += `<g id="yCrosshair" opacity="0" style="pointer-events:none;">
+      <line x1="${margin.left}" y1="0" x2="${width - margin.right}" y2="0" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3 3" />
+      <rect x="4" y="-8" width="40" height="16" rx="4" fill="#2563eb" />
+      <text x="24" y="3.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">0</text>
+    </g>`;
+    svg += `</svg>`;
+    wrap.innerHTML = svg;
+
+    wrap.querySelectorAll('.gpu-node').forEach(node => {
+      node.addEventListener('click', (e) => {
+        const id = node.getAttribute('data-gpu-id');
+        if (e.shiftKey) toggleCompare(id);
+        else { state.baselineId = state.baselineId === id ? null : id; render(); }
+      });
+    });
+
+    renderArchLegend('valueLegend');
+  }
+
+  // ================= COMPARE & FAVORITES =================
+  function toggleCompare(id) {
+    const idx = state.compareIds.indexOf(id);
+    if (idx >= 0) state.compareIds.splice(idx, 1);
+    else {
+      if (state.compareIds.length >= 4) { showToast('Compare supports up to 4 GPUs at once.'); return; }
+      state.compareIds.push(id);
+    }
+    renderCompareTray();
+    render();
+  }
+
+  function toggleFavorite(id) {
+    if (state.favorites.has(id)) state.favorites.delete(id);
+    else state.favorites.add(id);
+    lsSet('gpu_favs_2026', JSON.stringify([...state.favorites]));
+    render();
+  }
+
+  function renderCompareTray() {
+    const tray = document.getElementById('compareTray');
+    if (!state.compareIds.length) { tray.classList.remove('open'); return; }
+    tray.classList.add('open');
+    tray.innerHTML = `
+      <span style="font-size:0.75rem;font-weight:800;">Compare (${state.compareIds.length}/4):</span>
+      ${state.compareIds.map(id => `<span class="compare-chip">${GPU_BY_ID[id].name} <button data-rm="${id}">✕</button></span>`).join('')}
+      <button class="btn btn-sm active" id="btnOpenCmp">Compare Side-by-Side</button>
+      <button class="btn btn-sm" id="btnClearCmp">Clear</button>
+    `;
+    tray.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => toggleCompare(b.getAttribute('data-rm')));
+    document.getElementById('btnClearCmp').onclick = () => { state.compareIds = []; renderCompareTray(); render(); };
+    document.getElementById('btnOpenCmp').onclick = openCompareModal;
+  }
+
+  // ================= MODALS =================
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalContent = document.getElementById('modalContent');
+
+  function openModal(html) {
+    clearHover();
+    modalContent.innerHTML = html;
+    modalBackdrop.classList.add('open');
+    const closeBtn = modalContent.querySelector('[data-close-modal]');
+    if (closeBtn) closeBtn.onclick = closeModal;
+  }
+  function closeModal() { modalBackdrop.classList.remove('open'); }
+  modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal(); });
+
+  function openCompareModal() {
+    const cards = state.compareIds.map(id => GPU_BY_ID[id]).filter(Boolean);
+    if (!cards.length) return;
+    const rows = [
+      { label: '1080p Raster FPS', val: g => getFps(g), fmt: v => `${v} FPS`, best: 'max' },
+      { label: 'Est. Used Price', val: g => g.used, fmt: v => `$${v}`, best: 'min' },
+      { label: 'Launch MSRP', val: g => g.msrp, fmt: v => `$${v}`, best: 'min' },
+      { label: 'Used Value (FPS/$100)', val: g => +(getFps(g) / g.used * 100).toFixed(1), fmt: v => `${v}`, best: 'max' },
+      { label: 'Efficiency (FPS/100W)', val: g => +(getFps(g) / g.tdp * 100).toFixed(1), fmt: v => `${v}`, best: 'max' },
+      { label: 'VRAM', val: g => g.vram, fmt: (v, g) => `${v}GB ${g.memType}`, best: 'max' },
+      { label: 'Memory Bus / Bandwidth', val: g => g.bw, fmt: (v, g) => `${g.bus}-bit · ${v} GB/s`, best: 'max' },
+      { label: 'Cores / Boost', val: g => g.cores, fmt: (v, g) => `${v.toLocaleString()} · ${g.boost} MHz`, best: 'max' },
+      { label: 'TDP / Rec. PSU', val: g => g.tdp, fmt: (v, g) => `${v}W · ${g.recPsu}`, best: 'min' },
+      { label: 'PCIe Interface', val: g => g.reducedLanes ? 0 : 1, fmt: (v, g) => g.pcie, best: 'none' },
+      { label: 'Launch Year', val: g => g.year, fmt: v => v, best: 'none' }
+    ];
+
+    let table = `<table class="cmp-table"><thead><tr><th>Metric</th>${cards.map(g => `<th>${g.name}</th>`).join('')}</tr></thead><tbody>`;
+    for (const r of rows) {
+      const vals = cards.map(g => r.val(g));
+      const target = r.best === 'max' ? Math.max(...vals) : (r.best === 'min' ? Math.min(...vals) : null);
+      table += `<tr><td><strong>${r.label}</strong></td>${cards.map((g, i) => `<td class="${target !== null && vals[i] === target && cards.length > 1 ? 'win' : ''}">${r.fmt(vals[i], g)}</td>`).join('')}</tr>`;
+    }
+    table += `</tbody></table>`;
+
+    openModal(`
+      <div class="modal-head"><h3>Side-by-Side GPU Comparison</h3><button class="btn btn-sm" data-close-modal>Close ✕</button></div>
+      <div style="overflow-x:auto;">${table}</div>
+    `);
+  }
+
+  function openMethodologyModal() {
+    const w = 540, h = 200, m = { t: 16, r: 16, b: 30, l: 44 };
+    const pw = w - m.l - m.r, ph = h - m.t - m.b;
+    const xs = x => m.l + (x / 200) * pw;
+    const ys = y => m.t + ph - (y / 170) * ph;
+    const nvPts = NV_ANCHORS.map(([x, y]) => `${xs(x).toFixed(1)},${ys(y).toFixed(1)}`).join(' ');
+    const amdPts = AMD_ANCHORS.map(([x, y]) => `${xs(x).toFixed(1)},${ys(y).toFixed(1)}`).join(' ');
+
+    const curveSvg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:560px;display:block;margin:8px auto 10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
+      <line x1="${m.l}" y1="${ys(0)}" x2="${w - m.r}" y2="${ys(0)}" stroke="var(--border-strong)" />
+      <line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${ys(0)}" stroke="var(--border-strong)" />
+      <polyline points="${nvPts}" fill="none" stroke="#16a34a" stroke-width="2.2" />
+      <polyline points="${amdPts}" fill="none" stroke="#dc2626" stroke-width="2.2" />
+      ${NV_ANCHORS.slice(1).map(([x,y]) => `<circle cx="${xs(x)}" cy="${ys(y)}" r="3" fill="#16a34a" />`).join('')}
+      ${AMD_ANCHORS.slice(1).map(([x,y]) => `<circle cx="${xs(x)}" cy="${ys(y)}" r="3" fill="#dc2626" />`).join('')}
+      <text x="${m.l + pw/2}" y="${h - 7}" text-anchor="middle" font-size="10" fill="var(--text-soft)">Older 1080p Medium Chart (FPS, 2020–2024)</text>
+      <text x="12" y="${m.t + ph/2}" transform="rotate(-90 12 ${m.t + ph/2})" text-anchor="middle" font-size="10" fill="var(--text-soft)">2026 1080p Raster (FPS)</text>
+      <text x="${w - 134}" y="26" font-size="10" font-weight="700" fill="#16a34a">— NVIDIA Bridge Curve</text>
+      <text x="${w - 134}" y="40" font-size="10" font-weight="700" fill="#dc2626">— AMD Bridge Curve</text>
+    </svg>`;
+
+    const sampleIds = ['rtx3050', 'gtx1070ti', 'rtx3060', 'gtx1080ti', 'rtx2080ti'];
+    const sampleRows = sampleIds.map(id => {
+      const g = GPU_BY_ID[id];
+      return `<tr>
+        <td><strong>${g.name}</strong> <span class="chip" style="font-size:0.65rem;padding:1px 5px;">${g.isDirect ? '2026 Direct' : 'Scaled'}</span></td>
+        <td>${g.medFps} FPS</td>
+        <td class="win">${g.fpsMap.aggregate} FPS</td>
+        <td>${g.fpsMap.piecewise} FPS</td>
+        <td>${g.fpsMap.global} FPS</td>
+      </tr>`;
+    }).join('');
+
+    openModal(`
+      <div class="modal-head"><h3>How It Works — Plain-English Guide</h3><button class="btn btn-sm" data-close-modal>Close ✕</button></div>
+
+      <div class="meth-box">
+        <h4>1. Why Combine Two Charts?</h4>
+        <p>Between 2020 and 2026, Tom's Hardware published <strong>two separate GPU charts</strong>: a tougher <strong>2026 1080p Raster</strong> chart (modern games &amp; higher settings) and an older <strong>2020–2024 1080p Medium</strong> chart covering classic GPUs like the GTX 10-series, RTX 20-series, and RX 5000/Vega. Because Medium settings run much faster than 2026 Ultra, you cannot stack their raw FPS numbers together—otherwise an older <strong>GTX 1080 Ti (~110 FPS on Medium)</strong> would falsely look faster than an <strong>RTX 3070 (87 FPS on 2026 Ultra)</strong>.</p>
+      </div>
+
+      <div class="meth-box">
+        <h4>2. What Does "Older (Scaled)" Mean?</h4>
+        <p><span class="dot-sample solid"></span><strong>Solid Dots (Direct 2026):</strong> GPUs tested directly on Tom's Hardware's 2026 chart—their FPS numbers are untouched.<br/>
+        <span class="dot-sample hollow"></span><strong>Hollow Ringed Dots (Older / Scaled):</strong> Older GPUs that only appear on the 2020–2024 Medium chart. About <strong>25 overlapping "bridge" GPUs</strong> (like the <strong>RTX 3060, RTX 3070, RTX 3090 Ti, and RX 6800 XT</strong>) were tested on <em>both</em> charts. We use those bridge cards as a translation ruler to scale older cards accurately onto the 2026 chart.</p>
+      </div>
+
+      <div style="font-size:0.85rem;font-weight:800;margin:10px 0 4px;color:var(--text);">3. The 3 Calculation Methods (Plain English)</div>
+      <div class="meth-grid">
+        <div class="meth-card rec">
+          <h4>★ Pure Raster <span class="chip good" style="font-size:0.65rem;">Rec. for Buying</span></h4>
+          Starts from the brand-specific translation curve, then applies small real-world raster corrections for known Tom's 2022–24 Medium suite quirks (e.g., placing <strong>GTX 1070 Ti at 48.2 FPS</strong> above <strong>RTX 3050 at 44.5 FPS</strong>, and <strong>GTX 1080 Ti at 62.5 FPS</strong> right beside <strong>RTX 3060 12GB at 61.0 FPS</strong>). <strong>Recommended when choosing which GPU to buy.</strong>
+        </div>
+        <div class="meth-card">
+          <h4>Strict Tom's (Brand Curve)</h4>
+          Builds two separate connect-the-dots translation curves—one from overlapping <strong>NVIDIA</strong> bridge cards, one from <strong>AMD</strong> bridge cards (and their midpoint for Intel Alchemist). For any older card, it finds the two nearest bridge cards above and below it on the old chart and places it proportionally between their 2026 scores (<em>linear interpolation</em>) with zero manual overrides.
+        </div>
+        <div class="meth-card">
+          <h4>Simple 0.5× Scale</h4>
+          Uses the clean rule of thumb that un-bottlenecked GPUs score roughly half as many frames on the tougher 2026 chart as on 1080p Medium (<code>New FPS = Old Medium × 0.50</code>, e.g., RTX 3060 12GB: 122 → 61 FPS), with piecewise bridge handling only for CPU-bottlenecked upper-tier legacy cards (<strong>RX 7900 GRE → 134.9</strong>, <strong>RTX 3080 12GB* → 115.5</strong>).
+        </div>
+      </div>
+
+      <div class="meth-box">
+        <h4>4. See the Math in Action (Quick Examples)</h4>
+        <p>When translating an older card between two bridge GPUs (<em>Lower</em> and <em>Upper</em>), the site uses simple proportional placement:</p>
+        <div class="meth-formula">
+          <strong>Position</strong> = (Old_Card_Med − Lower_Bridge_Med) ÷ (Upper_Bridge_Med − Lower_Bridge_Med)<br/>
+          <strong>2026 FPS</strong> = Lower_Bridge_2026 + Position × (Upper_Bridge_2026 − Lower_Bridge_2026)<br/>
+          <span style="color:var(--text-soft);">Example (RTX 2080 Ti, 151 Med): sits 56% of the way between RTX 3060 Ti (146.5→74.0) and RTX 3070 (154.5→87.0) ⇒ 74.0 + 0.56 × 13.0 ≈ <strong>81.3 FPS</strong> (Brand Curve).</span>
+        </div>
+        ${curveSvg}
+        <div style="overflow-x:auto;">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Example GPU</th>
+                <th>Old 1080p Med</th>
+                <th>Pure Raster (Rec.)</th>
+                <th>Strict TH (Brand)</th>
+                <th>Simple 0.5×</th>
+              </tr>
+            </thead>
+            <tbody>${sampleRows}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="meth-box" style="margin-bottom:0;">
+        <h4>Pricing &amp; Open-Source Attribution</h4>
+        <p><strong>Pricing:</strong> Launch MSRPs are official USD release prices. Estimated Used Prices reflect Dec 2026 US secondary-market averages (eBay sold listings / hardware swap norms) to calculate real-world <strong>FPS per $100</strong>.<br/>
+        <strong>Attribution:</strong> Original v1 created by <strong>David Ajulu</strong> (<a href="https://github.com/sleepycheezo" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">github.com/sleepycheezo</a>) · Open Source (MIT License) — free to fork, edit, and share with credit.</p>
+      </div>
+    `);
+  }
+
+  function openShortcutsModal() {
+    openModal(`
+      <div class="modal-head"><h3>Keyboard Shortcuts</h3><button class="btn btn-sm" data-close-modal>Close ✕</button></div>
+      <table class="cmp-table">
+        <tr><td><strong>/</strong></td><td>Focus search input</td></tr>
+        <tr><td><strong>1 / 2 / 3</strong></td><td>Switch between Generational Scatter, Ranked List, and Value Matrix</td></tr>
+        <tr><td><strong>D</strong></td><td>Toggle Dark / Light Mode</td></tr>
+        <tr><td><strong>Shift + Click</strong></td><td>Add or remove a GPU from the 4-way Side-by-Side Compare tray</td></tr>
+        <tr><td><strong>Esc</strong></td><td>Close modals, clear hover tooltip, or blur search</td></tr>
+      </table>
+    `);
+  }
+
+  // ================= EXPORTS =================
+  function exportCsv(list) {
+    const headers = ['Name','Vendor','Architecture','Source','Calibration_Mode','FPS_1080p','VRAM_GB','Mem_Type','Bus_Bit','Bandwidth_GBs','Cores','Boost_MHz','TDP_W','Rec_PSU','PCIe','Year','Launch_MSRP_USD','Est_Used_USD','FPS_per_100USD','FPS_per_100W'];
+    const rows = list.map(g => {
+      const f = getFps(g);
+      return [
+        `"${g.name}"`, g.vendor, `"${ARCH_BY_ID[g.arch].label}"`, g.isDirect ? 'Direct 2026' : 'Older (Scaled)', state.cal,
+        f, g.vram, g.memType, g.bus, g.bw, g.cores, g.boost, g.tdp, g.recPsu, `"${g.pcie}"`, g.year, g.msrp, g.used,
+        (f / g.used * 100).toFixed(1), (f / g.tdp * 100).toFixed(1)
+      ].join(',');
+    });
+    const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `gpu_benchmarks_2026_${state.cal}.csv`;
+    a.click();
+    showToast(`Exported ${list.length} GPUs to CSV.`);
+  }
+
+  function exportPng() {
+    const svg = document.getElementById('activeSvg');
+    if (!svg) { showToast('Switch to Scatter or Value Matrix view to export PNG.'); return; }
+    const clone = svg.cloneNode(true);
+    const w = +svg.getAttribute('width') || 1100;
+    const h = +svg.getAttribute('height') || 680;
+    const data = new XMLSerializer().serializeToString(clone);
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = w * 2;
+      canvas.height = h * 2;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(2, 2);
+      ctx.drawImage(img, 0, 0, w, h);
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `gpu_hierarchy_2026_${state.view}.png`;
+      a.click();
+      showToast('Exported 2× PNG chart.');
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data);
+  }
+
+  // ================= MASTER RENDER =================
+  function updateFilterBadge() {
+    let n = 0;
+    if (state.budget < 2500) n++;
+    if (state.minVram > 0) n++;
+    if (state.maxTdp < 999) n++;
+    if (state.x16Only) n++;
+    if (state.favOnly) n++;
+    const b = document.getElementById('filterBadge');
+    b.textContent = n;
+    b.classList.toggle('hidden', n === 0);
+  }
+
+  function syncUiState() {
+    document.documentElement.classList.toggle('dark', state.dark);
+    document.getElementById('btnTheme').textContent = state.dark ? '☀️' : '🌙';
+
+    document.querySelectorAll('#viewTabs button').forEach(b => b.classList.toggle('active', b.dataset.view === state.view));
+    document.querySelectorAll('#calTabs button').forEach(b => b.classList.toggle('active', b.dataset.cal === state.cal));
+    document.querySelectorAll('#sourceTabs button').forEach(b => b.classList.toggle('active', b.dataset.source === state.source));
+    document.querySelectorAll('#labelTabs button').forEach(b => b.classList.toggle('active', b.dataset.labels === state.labels));
+    document.querySelectorAll('[data-vendor]').forEach(b => b.classList.toggle('active', state.vendors.has(b.dataset.vendor)));
+    document.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('active', +b.dataset.preset === state.height));
+    document.querySelectorAll('#priceBasisTabs button').forEach(b => b.classList.toggle('active', b.dataset.basis === state.priceBasis));
+
+    document.getElementById('scatterControls').classList.toggle('hidden', state.view !== 'scatter');
+    document.getElementById('rankedControls').classList.toggle('hidden', state.view !== 'ranked');
+    document.getElementById('valueControls').classList.toggle('hidden', state.view !== 'value');
+
+    document.getElementById('scatterView').classList.toggle('hidden', state.view !== 'scatter');
+    document.getElementById('rankedView').classList.toggle('hidden', state.view !== 'ranked');
+    document.getElementById('valueView').classList.toggle('hidden', state.view !== 'value');
+
+    document.getElementById('btnPareto').classList.toggle('active', state.showPareto);
+    document.getElementById('btnCapX').classList.toggle('active', state.capX);
+    document.getElementById('btnX16Only').classList.toggle('active', state.x16Only);
+    document.getElementById('btnFavOnly').classList.toggle('active', state.favOnly);
+    document.getElementById('budgetRange').value = state.budget;
+    document.getElementById('budgetVal').textContent = `$${state.budget.toLocaleString()}`;
+    document.getElementById('minVram').value = state.minVram;
+    document.getElementById('maxTdp').value = state.maxTdp;
+    document.getElementById('searchInput').value = state.search;
+    document.getElementById('searchClear').classList.toggle('visible', state.search.length > 0);
+    document.getElementById('heightSlider').value = state.height;
+    updateFilterBadge();
+  }
+
+  function render() {
+    clearHover();
+    syncUiState();
+    const list = getFilteredGpus();
+    renderSummary(list);
+    renderInspector();
+    renderCompareTray();
+    if (state.view === 'scatter') renderScatter(list);
+    else if (state.view === 'ranked') renderRanked(list);
+    else renderValue(list);
+    try { history.replaceState(null, '', encodeHash()); } catch {}
+  }
+
+  // ================= EVENT BINDINGS =================
+  document.querySelectorAll('#viewTabs button').forEach(b => b.onclick = () => { state.view = b.dataset.view; render(); });
+  document.querySelectorAll('#calTabs button').forEach(b => b.onclick = () => { state.cal = b.dataset.cal; render(); });
+  document.querySelectorAll('#sourceTabs button').forEach(b => b.onclick = () => { state.source = b.dataset.source; render(); });
+  document.querySelectorAll('#labelTabs button').forEach(b => b.onclick = () => { state.labels = b.dataset.labels; render(); });
+  document.querySelectorAll('#priceBasisTabs button').forEach(b => b.onclick = () => { state.priceBasis = b.dataset.basis; render(); });
+
+  document.querySelectorAll('[data-vendor]').forEach(b => {
+    b.onclick = () => {
+      const v = b.dataset.vendor;
+      if (state.vendors.has(v)) {
+        if (state.vendors.size === 1) { showToast('Keep at least one producer selected.'); return; }
+        state.vendors.delete(v);
+      } else {
+        state.vendors.add(v);
+      }
+      render();
+    };
+  });
+
+  document.getElementById('heightSlider').oninput = (e) => { state.height = +e.target.value; render(); };
+  document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => { state.height = +b.dataset.preset; render(); });
+
+  const searchInput = document.getElementById('searchInput');
+  searchInput.oninput = (e) => { state.search = e.target.value; render(); };
+  document.getElementById('searchClear').onclick = () => { state.search = ''; render(); searchInput.focus(); };
+
+  document.getElementById('btnFilters').onclick = () => document.getElementById('filtersDrawer').classList.toggle('open');
+  document.getElementById('budgetRange').oninput = (e) => { state.budget = +e.target.value; render(); };
+  document.getElementById('minVram').onchange = (e) => { state.minVram = +e.target.value; render(); };
+  document.getElementById('maxTdp').onchange = (e) => { state.maxTdp = +e.target.value; render(); };
+  document.getElementById('btnX16Only').onclick = () => { state.x16Only = !state.x16Only; render(); };
+  document.getElementById('btnFavOnly').onclick = () => { state.favOnly = !state.favOnly; render(); };
+  document.getElementById('btnResetFilters').onclick = () => {
+    state.budget = 2500; state.minVram = 0; state.maxTdp = 999;
+    state.x16Only = false; state.favOnly = false; state.hiddenArchs.clear();
+    state.source = 'all'; state.vendors = new Set(['NVIDIA','AMD','Intel']); state.search = '';
+    render();
+  };
+
+  document.getElementById('rankSort').onchange = (e) => { state.rankSort = e.target.value; render(); };
+  document.getElementById('btnPareto').onclick = () => { state.showPareto = !state.showPareto; render(); };
+  document.getElementById('btnCapX').onclick = () => { state.capX = !state.capX; render(); };
+
+  document.getElementById('btnTheme').onclick = () => {
+    state.dark = !state.dark;
+    lsSet('gpu_theme_2026', state.dark ? 'dark' : 'light');
+    render();
+  };
+  document.getElementById('btnMethodology').onclick = openMethodologyModal;
+  document.getElementById('btnShortcuts').onclick = openShortcutsModal;
+  document.getElementById('btnCsv').onclick = () => exportCsv(getFilteredGpus());
+  document.getElementById('btnPng').onclick = exportPng;
+  document.getElementById('btnShare').onclick = () => {
+    const url = location.href.split('#')[0] + encodeHash();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => showToast('Share link copied to clipboard!')).catch(() => showToast('URL hash updated.'));
+    } else {
+      showToast('URL hash updated.');
+    }
+  };
+
+  if (lsGet('gpu_tip_dismissed', '0') === '1') document.getElementById('tipBar').classList.add('hidden');
+  document.getElementById('btnDismissTip').onclick = () => {
+    document.getElementById('tipBar').classList.add('hidden');
+    lsSet('gpu_tip_dismissed', '1');
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal();
+      clearHover();
+      if (document.activeElement === searchInput) searchInput.blur();
+      return;
+    }
+    if (document.activeElement && ['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.key === '/') { e.preventDefault(); searchInput.focus(); }
+    else if (e.key === '1') { state.view = 'scatter'; render(); }
+    else if (e.key === '2') { state.view = 'ranked'; render(); }
+    else if (e.key === '3') { state.view = 'value'; render(); }
+    else if (e.key.toLowerCase() === 'd') { state.dark = !state.dark; lsSet('gpu_theme_2026', state.dark ? 'dark' : 'light'); render(); }
+    else if (e.key === '?') { openShortcutsModal(); }
+  });
+
+  let resizeRaf = null;
+  const ro = new ResizeObserver(() => {
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => {
+      if (state.view === 'scatter') renderScatter(getFilteredGpus());
+      else if (state.view === 'value') renderValue(getFilteredGpus());
+    });
+  });
+  ro.observe(document.querySelector('.main-card'));
+
+  loadFromHash();
+  render();
+})();
+</script>
+</body>
+</html>
