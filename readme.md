@@ -61,7 +61,7 @@ This project is a **single self-contained HTML file** (`index.html`) with zero b
 This project is **open source under the MIT License**. You are free to fork it, run it, modify the dataset, add new GPUs, or adapt the UI however you like.
 
 If you fork or build upon this project, please keep the original creator credit intact:
-- **Original v1 Author:** David Ajulu ([github.com/sleepycheezo](https://github.com/sleepycheezo))
+- **Original v1 Author:** David Ajulu ([github.com/sleepycheezo](https://github.com/davidajulu))
 - **Benchmark Source Data:** Tom's Hardware GPU Benchmarks Hierarchy (2020–2026)
 
 *Disclaimer: Used-market prices are estimated US secondary-market averages (Dec 2026) for value comparison and will vary by region and condition.*
