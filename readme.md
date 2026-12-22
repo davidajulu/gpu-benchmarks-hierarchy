@@ -3,7 +3,7 @@
 An interactive, zero-dependency web application that combines **Tom's Hardware's 2020–2026 GPU benchmark charts** into a single, unified 1080p Raster FPS hierarchy—covering **96 GPUs across 9 architectures** (from GTX 1050 to RTX 5090).
 
 > **Original v1 created by [David Ajulu](https://github.com/davidajulu)**  
-> **Live Demo:** *(Add your Netlify URL here, e.g., `https://gpu-hierarchy-2026.netlify.app`)*
+> **Live Demo: https://gpu-hierarchy-2026.netlify.app
 
 ---
 
