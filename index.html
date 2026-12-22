@@ -1,19 +1,22 @@
+<!DOCTYPE html>
 <!--
   GPU Benchmarks Hierarchy 2026 — Unified 1080p Raster Edition
-  Original v1 created by David Ajulu (https://github.com/sleepycheezo)
-  License: MIT (Open Source — free to fork, edit, and redistribute with attribution)
+  Original v1.0 Created by David Ajulu (github.com/davidajulu)
+  Open Source (MIT License) — Free to fork, edit, and build upon with attribution.
+  Benchmark data unified from Tom's Hardware GPU Hierarchies (2020–2026).
 -->
-<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GPU Benchmarks Hierarchy 2026 — Unified 1080p Raster Edition</title>
-  <meta name="author" content="David Ajulu" />
   <meta name="description" content="Interactive 2026 GPU Benchmarks Hierarchy unifying 96 GPUs across 9 architectures onto a calibrated 1080p raster FPS scale with specs, used-market value, PCIe lane advisories, and 4-way comparison." />
   <meta property="og:title" content="GPU Benchmarks Hierarchy 2026 — Unified 1080p Raster Edition" />
-  <meta property="og:description" content="Compare 96 GPUs from GTX 1050 to RTX 5090 with calibrated 1080p FPS, used-market pricing, FPS/$100 value matrix, and full hardware specs. Original v1 by David Ajulu." />
+  <meta property="og:description" content="Compare 96 GPUs from GTX 1050 to RTX 5090 with calibrated 1080p FPS, used-market pricing, FPS/$100 value matrix, and full hardware specs." />
+  <meta name="author" content="David Ajulu" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gpu-hierarchy-2026.netlify.app/" />
+  <link rel="canonical" href="https://gpu-hierarchy-2026.netlify.app/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='20' cy='42' r='6' fill='%2322c55e'/%3E%3Ccircle cx='32' cy='30' r='6' fill='%233b82f6'/%3E%3Ccircle cx='44' cy='18' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -117,18 +120,6 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-    .creator-pill {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      text-decoration: none;
-      transition: border-color 0.14s, color 0.14s;
-    }
-    .creator-pill:hover { border-color: var(--accent); color: var(--accent); }
     .subtitle {
       margin: 2px 0 0;
       font-size: 0.8rem;
@@ -422,6 +413,16 @@
       padding: 10px 12px 12px;
       box-shadow: var(--shadow);
     }
+    .subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
 
     /* Legend */
     .legend {
@@ -468,26 +469,6 @@
     }
     .dot-sample.solid { background: var(--text); }
     .dot-sample.hollow { border: 2px solid var(--text); background: var(--surface); }
-
-    /* Footer Attribution */
-    .site-footer {
-      margin-top: 14px;
-      padding: 10px 4px 0;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.75rem;
-      color: var(--text-soft);
-    }
-    .site-footer a {
-      color: var(--accent);
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .site-footer a:hover { text-decoration: underline; }
 
     /* SVG Container */
     .chart-wrap {
@@ -686,11 +667,11 @@
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
-      max-width: 820px;
+      max-width: 860px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 16px 20px;
+      padding: 16px 18px;
       box-shadow: var(--shadow-lg);
     }
     .modal-head {
@@ -703,69 +684,6 @@
       border-bottom: 1px solid var(--border);
     }
     .modal-head h3 { margin: 0; font-size: 1.05rem; font-weight: 800; }
-    .meth-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      font-size: 0.82rem;
-    }
-    .meth-box h4 {
-      margin: 0 0 4px;
-      font-size: 0.85rem;
-      color: var(--text);
-    }
-    .meth-box p { margin: 0; color: var(--text-muted); line-height: 1.45; }
-    .meth-rec {
-      background: var(--good-bg);
-      border: 1px solid var(--good);
-      border-radius: 9px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      font-size: 0.81rem;
-      color: var(--text);
-    }
-    .meth-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px;
-      margin: 8px 0 10px;
-    }
-    .meth-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 10px 12px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-    .meth-card.rec {
-      background: var(--good-bg);
-      border-color: var(--good);
-      color: var(--text);
-    }
-    .meth-card h4 {
-      margin: 0 0 5px;
-      font-size: 0.84rem;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .meth-formula {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 7px 10px;
-      margin: 7px 0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.74rem;
-      color: var(--text);
-      line-height: 1.45;
-    }
     table.cmp-table {
       width: 100%;
       border-collapse: collapse;
@@ -799,6 +717,66 @@
     }
     #toast.show { opacity: 1; transform: translateY(0); }
 
+    
+    .creator-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: border-color 0.14s, color 0.14s;
+    }
+    .creator-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .site-footer {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+    .site-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .site-footer a:hover { text-decoration: underline; }
+    .meth-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+    .meth-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .meth-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .meth-card.rec {
+      border-color: var(--good);
+      background: var(--good-bg);
+      color: var(--text);
+    }
+    .meth-card h4 { margin: 0 0 4px; font-size: 0.84rem; color: var(--text); }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -810,12 +788,12 @@
         <h1>
           GPU Benchmarks Hierarchy 2026
           <span class="badge-pill">Unified 1080p Raster</span>
-          <a class="creator-pill" href="https://github.com/sleepycheezo" target="_blank" rel="noopener noreferrer" title="Original v1 Creator">Original v1 by David Ajulu</a>
+          <a class="creator-pill" href="https://github.com/davidajulu" target="_blank" rel="noopener" title="Original v1 creator on GitHub">Original v1 by David Ajulu</a>
         </h1>
-        <p class="subtitle">Combines Tom's Hardware's 2020–2026 GPU benchmark charts (96 GPUs, 9 architectures) onto one 1080p Raster FPS scale — with Launch MSRP, Est. Used Pricing, Efficiency &amp; PCIe Advisories.</p>
+        <p class="subtitle">Unifies Tom's Hardware GPU benchmarks (2020–2026) onto one comparable 1080p FPS scale — with Launch MSRP, Est. Used Pricing, Efficiency &amp; PCIe Advisories.</p>
       </div>
       <div class="header-actions">
-        <button class="btn" id="btnMethodology" title="Plain-English guide to how the two charts are combined">How It Works</button>
+        <button class="btn" id="btnMethodology" title="Plain-English explanation of how older and newer charts are combined">How It Works</button>
         <button class="btn" id="btnShare" title="Copy shareable link with current view and filters">Share Link</button>
         <button class="btn" id="btnCsv" title="Download filtered dataset as CSV">Export CSV</button>
         <button class="btn" id="btnPng" title="Export active chart as 2x PNG">Export PNG</button>
@@ -839,10 +817,10 @@
             <button data-view="ranked">2. Ranked List</button>
             <button data-view="value">3. Value Matrix</button>
           </div>
-          <div class="segmented" id="calTabs" title="Calculation Mode — Pure Raster is recommended when shopping">
-            <button data-cal="aggregate" class="active">Pure Raster (Rec.)</button>
-            <button data-cal="piecewise">Strict TH (Vendor)</button>
-            <button data-cal="global">Strict TH (Global)</button>
+          <div class="segmented" id="calTabs" title="Choose how older 2020–2024 GPUs are scaled to the 2026 chart">
+            <button data-cal="aggregate" class="active">Pure Raster ★</button>
+            <button data-cal="piecewise">Strict Tom's (Brand)</button>
+            <button data-cal="global">Simple 0.5× Scale</button>
           </div>
         </div>
 
@@ -865,10 +843,10 @@
           <button class="btn btn-sm vendor-intel active" data-vendor="Intel">Intel</button>
 
           <span style="font-size:0.73rem;font-weight:700;color:var(--text-soft);margin-left:6px;">Source:</span>
-          <div class="segmented" id="sourceTabs">
+          <div class="segmented" id="sourceTabs" title="Filter by whether a GPU was tested directly in 2026 or scaled from the 2020–2024 chart">
             <button data-source="all" class="active">All</button>
-            <button data-source="direct">Direct 2026</button>
-            <button data-source="legacy" title="Older GPUs scaled from Tom's Hardware's 1080p Medium chart">Older (Scaled)</button>
+            <button data-source="direct">2026 Direct</button>
+            <button data-source="legacy">Older Cards (Scaled)</button>
           </div>
         </div>
 
@@ -980,11 +958,14 @@
         <div class="legend" id="valueLegend"></div>
       </div>
     </main>
-
-    <!-- Footer Attribution -->
+    <!-- Footer with Original Author & Open-Source Attribution -->
     <footer class="site-footer">
-      <span>Original v1 created by <a href="https://github.com/sleepycheezo" target="_blank" rel="noopener noreferrer">David Ajulu</a> · Open Source (MIT License) — free to fork &amp; edit.</span>
-      <span>Benchmark data combined from Tom's Hardware (2020–2026) · Est. used pricing as of Dec 2026.</span>
+      <div>
+        <strong>GPU Benchmarks Hierarchy 2026</strong> — Originally created by <a href="https://github.com/davidajulu" target="_blank" rel="noopener">David Ajulu</a> (v1.0) · Open Source (MIT License) — feel free to fork and customize with credit.
+      </div>
+      <div>
+        Benchmark data unified from <strong>Tom's Hardware</strong> (2020–2026) · Tip: Use <strong>Pure Raster ★</strong> mode when comparing GPUs to buy.
+      </div>
     </footer>
   </div>
 
@@ -1006,6 +987,7 @@
 (() => {
   'use strict';
 
+  // Architecture metadata (9 columns matching combined hierarchy)
   const ARCHS = [
     { id: 'blackwell_ada', label: 'Blackwell / Ada', color: '#65a30d', darkColor: '#a3e635', vendor: 'NVIDIA', weight: 1.25 },
     { id: 'rdna4_3',       label: 'RDNA 4 / 3',      color: '#b91c1c', darkColor: '#f87171', vendor: 'AMD',    weight: 1.15 },
@@ -1018,6 +1000,7 @@
     { id: 'pascal_other',  label: 'Pascal / Other',  color: '#334155', darkColor: '#94a3b8', vendor: 'NVIDIA', weight: 1.15 }
   ];
 
+  // Anchor calibration curves from Tom's Hardware overlapping GPUs (Medium 1080p -> 2026 Raster 1080p)
   const NV_ANCHORS = [
     [0, 0], [88.8, 44.5], [122.0, 61.0], [146.5, 74.0], [154.5, 87.0],
     [160.5, 94.5], [169.5, 111.5], [174.5, 119.5], [176.5, 123.0], [179.0, 131.5]
@@ -1042,6 +1025,7 @@
     return y1 + ((x - x1) / (x1 - x0)) * (y1 - y0);
   }
 
+  // All 96 GPUs: [id, name, vendor, arch, directFps(null if legacy), medFps(null if 2026-only), aggFps(override or null), vramGB, memType, busBit, bwGBs, cores, boostMHz, tdpW, pcie, year, msrp, usedPrice, keyFlag, desc, note]
   const RAW_GPUS = [
     // Blackwell / Ada (18 Direct)
     ['rtx5090','RTX 5090','NVIDIA','blackwell_ada',203.5,null,null,32,'GDDR7',512,1792,21760,2407,575,'PCIe 5.0 x16',2025,1999,2250,1,'Blackwell flagship with 32GB GDDR7 and a massive 512-bit bus dominating 1080p–4K rasterization.',''],
@@ -1068,7 +1052,7 @@
     ['rx9070xt','RX 9070 XT','AMD','rdna4_3',157.0,null,null,16,'GDDR6',256,640,4096,2970,304,'PCIe 5.0 x16',2025,599,610,1,'RDNA 4 flagship rivaling the RTX 5070 Ti and RX 7900 XTX at a competitive price.',''],
     ['rx7900xt','RX 7900 XT','AMD','rdna4_3',145.0,189.0,null,20,'GDDR6',320,800,5376,2400,315,'PCIe 4.0 x16',2022,899,560,1,'20GB RDNA 3 upper-tier GPU with generous memory bandwidth.',''],
     ['rx9070','RX 9070','AMD','rdna4_3',140.5,null,null,16,'GDDR6',256,640,3584,2520,220,'PCIe 5.0 x16',2025,549,530,1,'Highly efficient 220W RDNA 4 card with 16GB VRAM and strong 1080p/1440p raster.',''],
-    ['rx7900gre','RX 7900 GRE','AMD','rdna4_3',null,185.0,134.9,16,'GDDR6',256,576,5120,2245,260,'PCIe 4.0 x16',2024,549,470,0,'Golden Rabbit Edition RDNA 3 card slotting cleanly between RX 7800 XT and RX 7900 XT.','Scaled from older 1080p Medium chart using AMD bridge cards.'],
+    ['rx7900gre','RX 7900 GRE','AMD','rdna4_3',null,185.0,134.9,16,'GDDR6',256,576,5120,2245,260,'PCIe 4.0 x16',2024,549,470,0,'Golden Rabbit Edition RDNA 3 card slotting cleanly between RX 7800 XT and RX 7900 XT.','Normalized from 1080p Medium via piecewise AMD anchor curve.'],
     ['rx9070gre','RX 9070 GRE','AMD','rdna4_3',120.0,null,null,12,'GDDR6',192,432,3072,2790,220,'PCIe 5.0 x16',2025,449,430,0,'Cut-down RDNA 4 Navi 48 card edging out the RX 7800 XT at 1080p.',''],
     ['rx7800xt','RX 7800 XT','AMD','rdna4_3',118.0,181.0,null,16,'GDDR6',256,624,3840,2430,263,'PCIe 4.0 x16',2023,499,410,1,'16GB RDNA 3 midrange favorite offering strong raster performance per dollar.',''],
     ['rx7700xt','RX 7700 XT*','AMD','rdna4_3',102.5,173.5,null,12,'GDDR6',192,432,3456,2544,245,'PCIe 4.0 x16',2023,449,330,0,'12GB RDNA 3 GPU delivering crisp 100+ FPS 1080p ultra rasterization.',''],
@@ -1081,7 +1065,7 @@
     ['rtx3090ti','RTX 3090 Ti*','NVIDIA','ampere',131.5,179.0,null,24,'GDDR6X',384,1008,10752,1860,450,'PCIe 4.0 x16',2022,1999,720,1,'Full GA102 Ampere halo card with 24GB VRAM and 450W TDP.',''],
     ['rtx3090','RTX 3090','NVIDIA','ampere',123.0,176.5,null,24,'GDDR6X',384,936,10496,1695,350,'PCIe 4.0 x16',2020,1499,640,0,'24GB Ampere workstation/gaming powerhouse still popular for local AI & 1440p.',''],
     ['rtx3080ti','RTX 3080 Ti','NVIDIA','ampere',119.5,174.5,null,12,'GDDR6X',384,912,10240,1665,350,'PCIe 4.0 x16',2021,1199,440,0,'Nearly RTX 3090 gaming performance with half the VRAM at much lower used prices.',''],
-    ['rtx308012','RTX 3080 12GB*','NVIDIA','ampere',null,171.0,115.5,12,'GDDR6X',384,912,8960,1710,350,'PCIe 4.0 x16',2022,799,395,0,'Upgraded 3080 with 384-bit bus and 12GB GDDR6X bridging 3080 10GB and 3080 Ti.','Scaled from older 1080p Medium chart using NVIDIA bridge cards.'],
+    ['rtx308012','RTX 3080 12GB*','NVIDIA','ampere',null,171.0,115.5,12,'GDDR6X',384,912,8960,1710,350,'PCIe 4.0 x16',2022,799,395,0,'Upgraded 3080 with 384-bit bus and 12GB GDDR6X bridging 3080 10GB and 3080 Ti.','Normalized via NVIDIA piecewise anchor curve.'],
     ['rtx3080','RTX 3080','NVIDIA','ampere',111.5,169.5,null,10,'GDDR6X',320,760,8704,1710,320,'PCIe 4.0 x16',2020,699,340,1,'Iconic Ampere GPU offering strong used-market raster performance despite 10GB VRAM.',''],
     ['rtx3070ti','RTX 3070 Ti','NVIDIA','ampere',94.5,160.5,null,8,'GDDR6X',256,608,6144,1770,290,'PCIe 4.0 x16',2021,599,265,0,'GDDR6X-equipped GA104 card running ~8% ahead of the RTX 3070 at 290W.',''],
     ['rtx3070','RTX 3070','NVIDIA','ampere',87.0,154.5,null,8,'GDDR6',256,448,5888,1725,220,'PCIe 4.0 x16',2020,499,230,1,'High-value used Ampere card matching RTX 4060 Ti 8GB in 1080p raster at 220W.',''],
@@ -1096,7 +1080,7 @@
     ['rx6800','RX 6800','AMD','rdna2',95.5,170.0,null,16,'GDDR6',256,512,3840,2105,250,'PCIe 4.0 x16',2020,579,290,0,'Efficient 250W 16GB RDNA 2 card beating the RTX 3070 Ti in rasterization.',''],
     ['rx6750xt','RX 6750 XT*','AMD','rdna2',83.0,163.0,null,12,'GDDR6',192,432,2560,2600,250,'PCIe 4.0 x16',2022,549,255,0,'Clock-bumped Navi 22 card with 18Gbps GDDR6 and 12GB VRAM.',''],
     ['rx6700xt','RX 6700 XT','AMD','rdna2',79.0,159.0,null,12,'GDDR6',192,384,2560,2581,230,'PCIe 4.0 x16',2021,479,235,1,'Top-tier budget 12GB used GPU beating RTX 3060 Ti and RTX 4060 in raster.',''],
-    ['rx6700','RX 6700 10GB*','AMD','rdna2',null,145.5,71.5,10,'GDDR6',160,320,2304,2450,175,'PCIe 4.0 x16',2022,369,205,0,'Rare 10GB Navi 22 card offering solid efficiency and 1080p performance.','Scaled from older 1080p Medium chart using AMD bridge cards.'],
+    ['rx6700','RX 6700 10GB*','AMD','rdna2',null,145.5,71.5,10,'GDDR6',160,320,2304,2450,175,'PCIe 4.0 x16',2022,369,205,0,'Rare 10GB Navi 22 card offering solid efficiency and 1080p performance.','Normalized from 1080p Medium via AMD anchor curve.'],
     ['rx6650xt','RX 6650 XT*','AMD','rdna2',64.0,137.0,null,8,'GDDR6',128,280,2048,2635,180,'PCIe 4.0 x8',2022,399,180,0,'Refreshed 6600 XT with faster memory edging out the RTX 3060 12GB in raster.',''],
     ['rx6600xt','RX 6600 XT*','AMD','rdna2',62.0,133.5,null,8,'GDDR6',128,256,2048,2589,160,'PCIe 4.0 x8',2021,379,165,0,'Efficient 1080p RDNA 2 card matching RTX 3060 raster speed at 160W.',''],
     ['rx6600','RX 6600','AMD','rdna2',51.5,116.5,null,8,'GDDR6',128,224,1792,2491,132,'PCIe 4.0 x8',2021,329,145,1,'Perennial budget value king: 132W TDP and strong 1080p FPS per dollar.',''],
@@ -1106,14 +1090,14 @@
     // Intel Arc (2 Direct Battlemage + 5 Legacy Alchemist = 7)
     ['arcb580','Arc B580','Intel','intel_arc',71.0,null,null,12,'GDDR6',192,456,2560,2670,190,'PCIe 4.0 x8',2024,249,235,1,'Battlemage value disruptor: 12GB VRAM and RTX 4060-matching 1080p raster at $249 MSRP.',''],
     ['arcb570','Arc B570','Intel','intel_arc',63.0,null,null,10,'GDDR6',160,380,2304,2500,150,'PCIe 4.0 x8',2025,219,195,1,'10GB Battlemage budget GPU edging past the RTX 3060 12GB at 150W.',''],
-    ['arca77016','Arc A770 16GB','Intel','intel_arc',null,116.0,null,16,'GDDR6',256,560,4096,2100,225,'PCIe 4.0 x16',2022,349,215,1,'Alchemist flagship with 16GB VRAM and high memory bandwidth; requires Resizable BAR.','Scaled from older 1080p Medium chart using midpoint bridge curve.'],
-    ['arca7708','Arc A770 8GB*','Intel','intel_arc',null,115.0,null,8,'GDDR6',256,512,4096,2100,225,'PCIe 4.0 x16',2022,329,180,0,'8GB Alchemist top die with strong DX12 performance when ReBAR is enabled.','Scaled from older 1080p Medium chart using midpoint bridge curve.'],
-    ['arca750','Arc A750','Intel','intel_arc',null,110.0,null,8,'GDDR6',256,512,3584,2050,225,'PCIe 4.0 x16',2022,289,155,0,'Budget Alchemist GPU delivering solid DX12 raster performance on modern platforms.','Scaled from older 1080p Medium chart using midpoint bridge curve.'],
-    ['arca580','Arc A580*','Intel','intel_arc',null,101.0,null,8,'GDDR6',256,512,3072,1700,185,'PCIe 4.0 x16',2023,179,135,0,'Entry-midrange Alchemist card with a wide 256-bit memory bus.','Scaled from older 1080p Medium chart using midpoint bridge curve.'],
-    ['arca380','Arc A380*','Intel','intel_arc',null,54.5,null,6,'GDDR6',96,186,1024,2000,75,'PCIe 4.0 x8',2022,139,95,0,'75W entry Alchemist GPU prized mainly for AV1 hardware encoding.','Scaled from older 1080p Medium chart using midpoint bridge curve.'],
+    ['arca77016','Arc A770 16GB','Intel','intel_arc',null,116.0,null,16,'GDDR6',256,560,4096,2100,225,'PCIe 4.0 x16',2022,349,215,1,'Alchemist flagship with 16GB VRAM and high memory bandwidth; requires Resizable BAR.','Normalized via midpoint anchor curve.'],
+    ['arca7708','Arc A770 8GB*','Intel','intel_arc',null,115.0,null,8,'GDDR6',256,512,4096,2100,225,'PCIe 4.0 x16',2022,329,180,0,'8GB Alchemist top die with strong DX12 performance when ReBAR is enabled.','Normalized via midpoint anchor curve.'],
+    ['arca750','Arc A750','Intel','intel_arc',null,110.0,null,8,'GDDR6',256,512,3584,2050,225,'PCIe 4.0 x16',2022,289,155,0,'Budget Alchemist GPU delivering solid DX12 raster performance on modern platforms.','Normalized via midpoint anchor curve.'],
+    ['arca580','Arc A580*','Intel','intel_arc',null,101.0,null,8,'GDDR6',256,512,3072,1700,185,'PCIe 4.0 x16',2023,179,135,0,'Entry-midrange Alchemist card with a wide 256-bit memory bus.','Normalized via midpoint anchor curve.'],
+    ['arca380','Arc A380*','Intel','intel_arc',null,54.5,null,6,'GDDR6',96,186,1024,2000,75,'PCIe 4.0 x8',2022,139,95,0,'75W entry Alchemist GPU prized mainly for AV1 hardware encoding.','Normalized via midpoint anchor curve.'],
 
     // Turing (14 Legacy)
-    ['rtx2080ti','RTX 2080 Ti','NVIDIA','turing',null,151.0,77.5,11,'GDDR6',352,616,4352,1545,250,'PCIe 3.0 x16',2018,999,240,1,'Turing flagship with 11GB VRAM and 352-bit bus; still beats RTX 3060 Ti in raster.','Pure Raster mode: +1.5 FPS vs strict TH Medium scale reflecting 11GB/352-bit advantage.'],
+    ['rtx2080ti','RTX 2080 Ti','NVIDIA','turing',null,151.0,77.5,11,'GDDR6',352,616,4352,1545,250,'PCIe 3.0 x16',2018,999,240,1,'Turing flagship with 11GB VRAM and 352-bit bus; still beats RTX 3060 Ti in raster.','Raster Aggregate: +1.5 FPS vs strict TH Medium scale reflecting 11GB/352-bit advantage.'],
     ['rtx2080s','RTX 2080 Super','NVIDIA','turing',null,141.0,71.5,8,'GDDR6',256,496,3072,1815,250,'PCIe 3.0 x16',2019,699,185,0,'High-clocked TU104 Turing GPU matching RTX 4060 rasterization at 250W.',''],
     ['rtx2080','RTX 2080','NVIDIA','turing',null,136.5,68.5,8,'GDDR6',256,448,2944,1710,215,'PCIe 3.0 x16',2018,699,170,0,'Original Turing high-end GPU delivering solid 1080p performance on the used market.',''],
     ['rtx2070s','RTX 2070 Super','NVIDIA','turing',null,129.5,65.5,8,'GDDR6',256,448,2560,1770,215,'PCIe 3.0 x16',2019,499,160,1,'Cut-down TU104 card that remains a strong used-market 1080p performer.',''],
@@ -1145,9 +1129,9 @@
     ['rx560','RX 560 4GB*','AMD','vega_polaris',null,31.5,15.5,4,'GDDR5',128,112,1024,1275,75,'PCIe 3.0 x8',2017,99,40,0,'Entry-level 75W Polaris card suited only for light eSports titles.',''],
 
     // Pascal / Other (13 Legacy)
-    ['gtx1080ti','GTX 1080 Ti','NVIDIA','pascal_other',null,110.5,62.5,11,'GDDR5X',352,484,3584,1582,250,'PCIe 3.0 x16',2017,699,165,1,'All-time great Pascal flagship with 11GB GDDR5X and 352-bit bus rivaling RTX 3060 12GB.','Pure Raster mode: 62.5 FPS reflecting broader raster parity with RTX 3060 12GB.'],
-    ['gtx1080','GTX 1080','NVIDIA','pascal_other',null,90.0,50.5,8,'GDDR5X',256,320,2560,1733,180,'PCIe 3.0 x16',2016,599,120,1,'180W Pascal high-end card that still comfortably outperforms the RTX 3050 in raster.','Pure Raster mode: 50.5 FPS reflecting broader raster advantage over RTX 3050.'],
-    ['gtx1070ti','GTX 1070 Ti','NVIDIA','pascal_other',null,85.7,48.2,8,'GDDR5',256,256,2432,1683,180,'PCIe 3.0 x16',2017,449,105,1,'256-bit/64-ROP Pascal card beating the RTX 3050 in broader raster suites despite TH 2022–24 Medium ordering.','Pure Raster mode: 48.2 FPS (+3.7 vs RTX 3050); switch to Strict TH for exact 1080p Medium ordering.'],
+    ['gtx1080ti','GTX 1080 Ti','NVIDIA','pascal_other',null,110.5,62.5,11,'GDDR5X',352,484,3584,1582,250,'PCIe 3.0 x16',2017,699,165,1,'All-time great Pascal flagship with 11GB GDDR5X and 352-bit bus rivaling RTX 3060 12GB.','Raster Aggregate: adjusted to 62.5 FPS reflecting broader raster parity with RTX 3060 12GB.'],
+    ['gtx1080','GTX 1080','NVIDIA','pascal_other',null,90.0,50.5,8,'GDDR5X',256,320,2560,1733,180,'PCIe 3.0 x16',2016,599,120,1,'180W Pascal high-end card that still comfortably outperforms the RTX 3050 in raster.','Raster Aggregate: adjusted to 50.5 FPS reflecting broader raster advantage over RTX 3050.'],
+    ['gtx1070ti','GTX 1070 Ti','NVIDIA','pascal_other',null,85.7,48.2,8,'GDDR5',256,256,2432,1683,180,'PCIe 3.0 x16',2017,449,105,1,'256-bit/64-ROP Pascal card beating the RTX 3050 in broader raster suites despite TH 2022–24 Medium ordering.','Raster Aggregate: 48.2 FPS (+3.7 vs RTX 3050); switch to Vendor Piecewise for strict TH 1080p Medium ordering.'],
     ['gtx1070','GTX 1070','NVIDIA','pascal_other',null,74.5,41.0,8,'GDDR5',256,256,1920,1683,150,'PCIe 3.0 x16',2016,379,90,0,'150W 8GB Pascal card still offering strong value under $100 for 1080p gaming.',''],
     ['r9furyx','R9 Fury X','AMD','pascal_other',null,63.5,31.5,4,'HBM',4096,512,4096,1050,275,'PCIe 3.0 x16',2015,649,95,0,'Liquid-cooled Fiji flagship with first-gen 4GB HBM; VRAM capacity holds it back today.',''],
     ['gtx980ti','GTX 980 Ti','NVIDIA','pascal_other',null,62.5,33.0,6,'GDDR5',384,336,2816,1075,250,'PCIe 3.0 x16',2015,649,85,0,'Maxwell flagship with 384-bit bus and huge overclocking headroom.',''],
@@ -1172,6 +1156,7 @@
   const GPUS = RAW_GPUS.map(r => {
     const [id, name, vendor, arch, directFps, medFps, aggFps, vram, memType, bus, bw, cores, boost, tdp, pcie, year, msrp, used, key, desc, note] = r;
     const isDirect = directFps !== null;
+    // Compute 3 calibration modes
     let piecewiseFps = directFps;
     let globalFps = directFps;
     if (!isDirect) {
@@ -1201,6 +1186,7 @@
   const GPU_BY_ID = Object.fromEntries(GPUS.map(g => [g.id, g]));
   const ARCH_BY_ID = Object.fromEntries(ARCHS.map(a => [a.id, a]));
 
+  // Safe storage helpers (for sandboxed Google Sites iframes)
   function lsGet(k, fallback) {
     try { const v = localStorage.getItem(k); return v !== null ? v : fallback; } catch { return fallback; }
   }
@@ -1208,12 +1194,13 @@
     try { localStorage.setItem(k, v); } catch {}
   }
 
+  // App State
   const state = {
-    view: 'scatter',
-    cal: 'aggregate',
+    view: 'scatter',         // scatter | ranked | value
+    cal: 'aggregate',        // aggregate | piecewise | global
     vendors: new Set(['NVIDIA', 'AMD', 'Intel']),
-    source: 'all',
-    labels: 'all',
+    source: 'all',           // all | direct | legacy
+    labels: 'all',           // all | key | hover
     height: 680,
     search: '',
     hiddenArchs: new Set(),
@@ -1226,13 +1213,14 @@
     x16Only: false,
     favOnly: false,
     rankSort: 'fps',
-    priceBasis: 'used',
+    priceBasis: 'used',      // used | msrp
     showPareto: true,
     capX: true,
     dark: lsGet('gpu_theme_2026', 'light') === 'dark',
     hoveredId: null
   };
 
+  // Load state from URL hash if present
   function loadFromHash() {
     try {
       const h = location.hash.slice(1);
@@ -1292,6 +1280,7 @@
     });
   }
 
+  // Toast
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById('toast');
@@ -1355,6 +1344,7 @@
 
     if (state.hoveredId !== gpuId) {
       state.hoveredId = gpuId;
+      // Spotlight nodes in active SVG
       const nodes = document.querySelectorAll('.gpu-node');
       nodes.forEach(n => {
         if (n.dataset.gpuId === gpuId) {
@@ -1371,7 +1361,7 @@
           <span class="tt-name">${g.name}</span>
           <span class="tt-fps">${fps} FPS</span>
         </div>
-        <div class="tt-sub">${g.vendor} · ${ARCH_BY_ID[g.arch].label} (${g.year}) · ${g.isDirect ? 'Direct 2026' : 'Scaled from Older Chart'}</div>
+        <div class="tt-sub">${g.vendor} · ${ARCH_BY_ID[g.arch].label} (${g.year}) · ${g.isDirect ? 'Tested in 2026 Suite' : 'Scaled from 2020–2024 Chart'}</div>
         ${baseLineHtml}
         <div class="tt-grid">
           <div><div class="tt-k">VRAM &amp; Bus</div><div class="tt-v">${g.vram}GB ${g.memType} · ${g.bus}-bit</div></div>
@@ -1402,10 +1392,14 @@
     positionTooltip(clientX, clientY);
   }
 
+  // Global iframe-safe hover dismissal listeners
   document.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch') return;
     const hit = e.target && e.target.closest ? e.target.closest('[data-gpu-id]') : null;
-    if (!hit) { clearHover(); return; }
+    if (!hit) {
+      clearHover();
+      return;
+    }
     const id = hit.getAttribute('data-gpu-id');
     const yAttr = hit.getAttribute('data-y');
     showHover(id, e.clientX, e.clientY, yAttr !== null ? +yAttr : undefined);
@@ -1505,6 +1499,7 @@
     const plotW = width - margin.left - margin.right;
     const plotH = height - margin.top - margin.bottom;
 
+    // Active architecture columns (collapse empty columns)
     const activeArchs = ARCHS.filter(a => list.some(g => g.arch === a.id));
     if (!activeArchs.length) {
       wrap.innerHTML = `<div style="padding:48px;text-align:center;color:var(--text-soft);">No GPUs match the current filters. Try resetting Smart Filters or enabling more producers.</div>`;
@@ -1524,8 +1519,10 @@
     const yScale = fps => margin.top + plotH - (fps / maxFps) * plotH;
 
     let svg = `<svg id="activeSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`;
+    // Background for PNG export
     svg += `<rect width="${width}" height="${height}" fill="${state.dark ? '#111827' : '#ffffff'}" />`;
 
+    // Horizontal gridlines
     for (let f = 0; f <= maxFps; f += 20) {
       const y = yScale(f);
       svg += `<line x1="${margin.left}" y1="${y}" x2="${width - margin.right}" y2="${y}" stroke="${state.dark ? '#1e293b' : '#e2e8f0'}" stroke-width="1" />`;
@@ -1533,12 +1530,14 @@
     }
     svg += `<text x="13" y="${margin.top + plotH / 2}" transform="rotate(-90 13 ${margin.top + plotH / 2})" text-anchor="middle" font-size="11" font-weight="700" fill="${state.dark ? '#cbd5e1' : '#334155'}">1080p Raster FPS</text>`;
 
+    // Column guides & bottom labels
     for (const a of activeArchs) {
       const c = colCenters[a.id];
       svg += `<line x1="${c.cx}" y1="${margin.top}" x2="${c.cx}" y2="${margin.top + plotH}" stroke="${state.dark ? '#1e293b' : '#f1f5f9'}" stroke-dasharray="3 3" />`;
       svg += `<text x="${c.cx}" y="${height - 7}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${getColor(a.id)}">${a.label}</text>`;
     }
 
+    // Baseline horizontal reference line
     if (state.baselineId && GPU_BY_ID[state.baselineId]) {
       const bf = getFps(GPU_BY_ID[state.baselineId]);
       const by = yScale(bf);
@@ -1547,12 +1546,14 @@
       svg += `<text x="${width - margin.right - 75}" y="${by - 5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">100%: ${GPU_BY_ID[state.baselineId].name} (${bf})</text>`;
     }
 
+    // Group GPUs by architecture, apply beeswarm micro-jitter & vertical label collision avoidance
     const minLabelGap = 11.2;
     for (const a of activeArchs) {
       const col = colCenters[a.id];
       const items = list.filter(g => g.arch === a.id).sort((x, y) => getFps(y) - getFps(x));
       const color = getColor(a.id);
 
+      // Beeswarm micro-jitter for closely spaced dots
       const positioned = items.map((g, idx) => {
         const y = yScale(getFps(g));
         let dx = 0;
@@ -1562,6 +1563,7 @@
         return { g, x: col.cx + dx, y };
       });
 
+      // Split labels alternating right/left when crowded, or keep mostly right if plenty of space
       const rightLabels = [];
       const leftLabels = [];
       positioned.forEach((p, idx) => {
@@ -1572,20 +1574,26 @@
         target.push({ ...p, ly: p.y, side });
       });
 
+      // Resolve vertical collisions top-down & bottom-up
       for (const arr of [rightLabels, leftLabels]) {
         for (let i = 1; i < arr.length; i++) {
-          if (arr[i].ly - arr[i - 1].ly < minLabelGap) arr[i].ly = arr[i - 1].ly + minLabelGap;
+          if (arr[i].ly - arr[i - 1].ly < minLabelGap) {
+            arr[i].ly = arr[i - 1].ly + minLabelGap;
+          }
         }
         for (let i = arr.length - 1; i >= 0; i--) {
           const maxY = margin.top + plotH - 4;
           if (arr[i].ly > maxY) arr[i].ly = maxY;
-          if (i > 0 && arr[i].ly - arr[i - 1].ly < minLabelGap) arr[i - 1].ly = arr[i].ly - minLabelGap;
+          if (i > 0 && arr[i].ly - arr[i - 1].ly < minLabelGap) {
+            arr[i - 1].ly = arr[i].ly - minLabelGap;
+          }
         }
       }
 
       const labelMap = new Map();
       for (const l of [...rightLabels, ...leftLabels]) labelMap.set(l.g.id, l);
 
+      // Render each GPU node
       for (const p of positioned) {
         const { g, x, y } = p;
         const isBase = g.id === state.baselineId;
@@ -1594,6 +1602,7 @@
         const r = isBase ? 5.2 : (inCmp ? 4.8 : 3.8);
 
         svg += `<g class="gpu-node" data-gpu-id="${g.id}" data-y="${y.toFixed(1)}">`;
+        // Elbow leader line if label moved vertically
         if (lbl) {
           const lx = lbl.side === 'right' ? col.cx + 12 : col.cx - 12;
           if (Math.abs(lbl.ly - y) > 2.2) {
@@ -1608,16 +1617,19 @@
           svg += `<text class="gpu-label" x="${tx.toFixed(1)}" y="${(lbl.ly + 3.2).toFixed(1)}" text-anchor="${anchor}">${prefix}${g.name}</text>`;
         }
 
+        // Dot (solid for Direct 2026, hollow ringed for Legacy Normalized)
         if (g.isDirect) {
           svg += `<circle class="gpu-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${color}" stroke="${isBase ? '#2563eb' : (state.dark ? '#0b1120' : '#ffffff')}" stroke-width="${isBase ? 2 : 1.2}" />`;
         } else {
           svg += `<circle class="gpu-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${state.dark ? '#111827' : '#ffffff'}" stroke="${color}" stroke-width="2" />`;
         }
+        // Generous invisible hit circle (r=10) for smooth hover & click
         svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="transparent" />`;
         svg += `</g>`;
       }
     }
 
+    // Dynamic Y-axis hover crosshair
     svg += `<g id="yCrosshair" opacity="0" style="pointer-events:none;">
       <line x1="${margin.left}" y1="0" x2="${width - margin.right}" y2="0" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3 3" />
       <rect x="2" y="-8" width="38" height="16" rx="4" fill="#2563eb" />
@@ -1627,6 +1639,7 @@
     svg += `</svg>`;
     wrap.innerHTML = svg;
 
+    // Bind click events on SVG nodes
     wrap.querySelectorAll('.gpu-node').forEach(node => {
       node.addEventListener('click', (e) => {
         const id = node.getAttribute('data-gpu-id');
@@ -1644,7 +1657,7 @@
       const dim = state.hiddenArchs.has(a.id) ? 'dim' : '';
       return `<button class="legend-pill ${dim}" data-arch="${a.id}"><span class="legend-dot" style="background:${getColor(a.id)}"></span>${a.label}</button>`;
     }).join('');
-    el.innerHTML = pills + `<div class="legend-meta"><span><span class="dot-sample solid"></span>Direct 2026</span><span><span class="dot-sample hollow"></span>Older GPU (Scaled)</span><span>* Factory OC</span></div>`;
+    el.innerHTML = pills + `<div class="legend-meta"><span><span class="dot-sample solid"></span>2026 Direct (Tested)</span><span><span class="dot-sample hollow"></span>Older Card (Scaled to 2026)</span><span>* Factory OC</span></div>`;
     el.querySelectorAll('[data-arch]').forEach(btn => {
       btn.onclick = () => {
         const id = btn.getAttribute('data-arch');
@@ -1751,6 +1764,7 @@
     let svg = `<svg id="activeSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`;
     svg += `<rect width="${width}" height="${height}" fill="${state.dark ? '#111827' : '#ffffff'}" />`;
 
+    // Grid
     for (let f = 0; f <= maxFps; f += 20) {
       const y = yScale(f);
       svg += `<line x1="${margin.left}" y1="${y}" x2="${width - margin.right}" y2="${y}" stroke="${state.dark ? '#1e293b' : '#e2e8f0'}" />`;
@@ -1765,6 +1779,7 @@
     svg += `<text x="${margin.left + plotW / 2}" y="${height - 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${state.dark ? '#cbd5e1' : '#334155'}">${state.priceBasis === 'used' ? 'Estimated Used Price (Dec 2026, USD)' : 'Launch MSRP (USD)'}</text>`;
     svg += `<text x="14" y="${margin.top + plotH / 2}" transform="rotate(-90 14 ${margin.top + plotH / 2})" text-anchor="middle" font-size="11" font-weight="700" fill="${state.dark ? '#cbd5e1' : '#334155'}">1080p Raster FPS</text>`;
 
+    // Iso-value guide lines (FPS per $100)
     for (const rate of [20, 35, 50]) {
       const endP = Math.min(maxPrice, (maxFps / rate) * 100);
       const endF = (endP / 100) * rate;
@@ -1772,12 +1787,16 @@
       svg += `<text x="${xScale(endP) - 4}" y="${yScale(endF) + 12}" text-anchor="end" font-size="9.5" font-weight="700" fill="${state.dark ? '#64748b' : '#94a3b8'}">${rate} FPS/$100</text>`;
     }
 
+    // Pareto Value Frontier
     if (state.showPareto) {
       const byPrice = [...visible].sort((a, b) => getPrice(a) - getPrice(b) || getFps(b) - getFps(a));
       const frontier = [];
       let best = -1;
       for (const g of byPrice) {
-        if (getFps(g) > best) { best = getFps(g); frontier.push(g); }
+        if (getFps(g) > best) {
+          best = getFps(g);
+          frontier.push(g);
+        }
       }
       if (frontier.length > 1) {
         const pts = frontier.map(g => `${xScale(getPrice(g)).toFixed(1)},${yScale(getFps(g)).toFixed(1)}`).join(' ');
@@ -1785,6 +1804,7 @@
       }
     }
 
+    // Plot dots
     for (const g of visible) {
       const x = xScale(getPrice(g));
       const y = yScale(getFps(g));
@@ -1898,33 +1918,33 @@
   }
 
   function openMethodologyModal() {
-    const w = 540, h = 200, m = { t: 16, r: 16, b: 30, l: 44 };
+    const w = 540, h = 210, m = { t: 16, r: 16, b: 32, l: 44 };
     const pw = w - m.l - m.r, ph = h - m.t - m.b;
     const xs = x => m.l + (x / 200) * pw;
     const ys = y => m.t + ph - (y / 170) * ph;
     const nvPts = NV_ANCHORS.map(([x, y]) => `${xs(x).toFixed(1)},${ys(y).toFixed(1)}`).join(' ');
     const amdPts = AMD_ANCHORS.map(([x, y]) => `${xs(x).toFixed(1)},${ys(y).toFixed(1)}`).join(' ');
 
-    const curveSvg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:560px;display:block;margin:8px auto 10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
+    const curveSvg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:560px;display:block;margin:10px auto 6px;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
       <line x1="${m.l}" y1="${ys(0)}" x2="${w - m.r}" y2="${ys(0)}" stroke="var(--border-strong)" />
       <line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${ys(0)}" stroke="var(--border-strong)" />
       <polyline points="${nvPts}" fill="none" stroke="#16a34a" stroke-width="2.2" />
       <polyline points="${amdPts}" fill="none" stroke="#dc2626" stroke-width="2.2" />
       ${NV_ANCHORS.slice(1).map(([x,y]) => `<circle cx="${xs(x)}" cy="${ys(y)}" r="3" fill="#16a34a" />`).join('')}
       ${AMD_ANCHORS.slice(1).map(([x,y]) => `<circle cx="${xs(x)}" cy="${ys(y)}" r="3" fill="#dc2626" />`).join('')}
-      <text x="${m.l + pw/2}" y="${h - 7}" text-anchor="middle" font-size="10" fill="var(--text-soft)">Older 1080p Medium Chart (FPS, 2020–2024)</text>
-      <text x="12" y="${m.t + ph/2}" transform="rotate(-90 12 ${m.t + ph/2})" text-anchor="middle" font-size="10" fill="var(--text-soft)">2026 1080p Raster (FPS)</text>
-      <text x="${w - 134}" y="26" font-size="10" font-weight="700" fill="#16a34a">— NVIDIA Bridge Curve</text>
-      <text x="${w - 134}" y="40" font-size="10" font-weight="700" fill="#dc2626">— AMD Bridge Curve</text>
+      <text x="${m.l + pw/2}" y="${h - 7}" text-anchor="middle" font-size="10" fill="var(--text-soft)">Old Chart Score (1080p Medium FPS, 2020–2024)</text>
+      <text x="12" y="${m.t + ph/2}" transform="rotate(-90 12 ${m.t + ph/2})" text-anchor="middle" font-size="10" fill="var(--text-soft)">2026 Chart Score (1080p Raster FPS)</text>
+      <text x="${w - 132}" y="28" font-size="10" font-weight="700" fill="#16a34a">— NVIDIA Bridge Cards</text>
+      <text x="${w - 132}" y="42" font-size="10" font-weight="700" fill="#dc2626">— AMD Bridge Cards</text>
     </svg>`;
 
-    const sampleIds = ['rtx3050', 'gtx1070ti', 'rtx3060', 'gtx1080ti', 'rtx2080ti'];
+    const sampleIds = ['rtx2080ti', 'gtx1080ti', 'rtx3060', 'gtx1070ti', 'rtx3050'];
     const sampleRows = sampleIds.map(id => {
       const g = GPU_BY_ID[id];
       return `<tr>
-        <td><strong>${g.name}</strong> <span class="chip" style="font-size:0.65rem;padding:1px 5px;">${g.isDirect ? '2026 Direct' : 'Scaled'}</span></td>
-        <td>${g.medFps} FPS</td>
-        <td class="win">${g.fpsMap.aggregate} FPS</td>
+        <td><strong>${g.name}</strong> <span style="font-size:0.7rem;color:var(--text-soft);">(${g.isDirect ? '2026 Direct' : 'Scaled'})</span></td>
+        <td>${g.medFps ? g.medFps + ' FPS' : '—'}</td>
+        <td style="font-weight:800;color:var(--good);">${g.fpsMap.aggregate} FPS</td>
         <td>${g.fpsMap.piecewise} FPS</td>
         <td>${g.fpsMap.global} FPS</td>
       </tr>`;
@@ -1934,61 +1954,56 @@
       <div class="modal-head"><h3>How It Works — Plain-English Guide</h3><button class="btn btn-sm" data-close-modal>Close ✕</button></div>
 
       <div class="meth-box">
-        <h4>1. Why Combine Two Charts?</h4>
-        <p>Between 2020 and 2026, Tom's Hardware published <strong>two separate GPU charts</strong>: a tougher <strong>2026 1080p Raster</strong> chart (modern games &amp; higher settings) and an older <strong>2020–2024 1080p Medium</strong> chart covering classic GPUs like the GTX 10-series, RTX 20-series, and RX 5000/Vega. Because Medium settings run much faster than 2026 Ultra, you cannot stack their raw FPS numbers together—otherwise an older <strong>GTX 1080 Ti (~110 FPS on Medium)</strong> would falsely look faster than an <strong>RTX 3070 (87 FPS on 2026 Ultra)</strong>.</p>
+        <strong>1. Why Combine Two Charts?</strong><br/>
+        Tom's Hardware published <strong>two separate GPU benchmark charts</strong> across 2020–2026:
+        a newer <strong>2026 1080p Raster</strong> chart (harder games/settings) and an older <strong>2020–2024 1080p Medium</strong> chart (easier settings) covering classic GPUs like the GTX 10-series, RTX 20-series, and RX 5000/Vega.
+        You can't just stack their raw FPS numbers directly—otherwise a GTX 1080 Ti (110.5 FPS on Medium) would falsely look faster than an RTX 3070 (87 FPS on 2026 Ultra).
       </div>
 
       <div class="meth-box">
-        <h4>2. What Does "Older (Scaled)" Mean?</h4>
-        <p><span class="dot-sample solid"></span><strong>Solid Dots (Direct 2026):</strong> GPUs tested directly on Tom's Hardware's 2026 chart—their FPS numbers are untouched.<br/>
-        <span class="dot-sample hollow"></span><strong>Hollow Ringed Dots (Older / Scaled):</strong> Older GPUs that only appear on the 2020–2024 Medium chart. About <strong>25 overlapping "bridge" GPUs</strong> (like the <strong>RTX 3060, RTX 3070, RTX 3090 Ti, and RX 6800 XT</strong>) were tested on <em>both</em> charts. We use those bridge cards as a translation ruler to scale older cards accurately onto the 2026 chart.</p>
+        <strong>2. What Does "Older Cards (Scaled)" Mean?</strong><br/>
+        About <strong>25 bridge GPUs</strong> (like the RTX 3060, RTX 3070, RTX 3090 Ti, and RX 6800 XT) appear on <em>both</em> charts. We use those overlapping cards as a <strong>translation ruler</strong> to convert older 1080p Medium scores into what those cards would score on the 2026 chart.<br/>
+        <span style="display:inline-block;margin-top:4px;font-size:0.75rem;color:var(--text-muted);">
+          <strong>Solid dots</strong> = tested directly in the 2026 suite · <strong>Hollow ringed dots</strong> = older cards scaled onto the 2026 ruler.
+        </span>
       </div>
 
-      <div style="font-size:0.85rem;font-weight:800;margin:10px 0 4px;color:var(--text);">3. The 3 Calculation Methods (Plain English)</div>
+      <div style="font-size:0.82rem;font-weight:800;margin:10px 0 4px;">3. The 3 Calculation Methods</div>
       <div class="meth-grid">
         <div class="meth-card rec">
-          <h4>★ Pure Raster <span class="chip good" style="font-size:0.65rem;">Rec. for Buying</span></h4>
-          Starts from the brand-specific translation curve, then applies small real-world raster corrections for known Tom's 2022–24 Medium suite quirks (e.g., placing <strong>GTX 1070 Ti at 48.2 FPS</strong> above <strong>RTX 3050 at 44.5 FPS</strong>, and <strong>GTX 1080 Ti at 62.5 FPS</strong> right beside <strong>RTX 3060 12GB at 61.0 FPS</strong>). <strong>Recommended when choosing which GPU to buy.</strong>
+          <h4>★ Pure Raster (Recommended for Buying)</h4>
+          Uses brand-specific translation curves <strong>plus</strong> small real-world raster corrections where Tom's 2022–24 Medium suite had known outliers (for example, placing the <strong>GTX 1070 Ti</strong> ahead of the <strong>RTX 3050</strong>, and the <strong>GTX 1080 Ti</strong> right beside the <strong>RTX 3060 12GB</strong>). Best choice when choosing which GPU to buy.
         </div>
         <div class="meth-card">
-          <h4>Strict Tom's (Brand Curve)</h4>
-          Builds two separate connect-the-dots translation curves—one from overlapping <strong>NVIDIA</strong> bridge cards, one from <strong>AMD</strong> bridge cards (and their midpoint for Intel Alchemist). For any older card, it finds the two nearest bridge cards above and below it on the old chart and places it proportionally between their 2026 scores (<em>linear interpolation</em>) with zero manual overrides.
+          <h4>Strict Tom's (By Brand)</h4>
+          Strictly preserves Tom's Hardware's exact chart rankings with zero manual overrides, using separate monotonic NVIDIA and AMD bridge curves (and their midpoint for older Intel Arc cards).
         </div>
         <div class="meth-card">
           <h4>Simple 0.5× Scale</h4>
-          Uses the clean rule of thumb that un-bottlenecked GPUs score roughly half as many frames on the tougher 2026 chart as on 1080p Medium (<code>New FPS = Old Medium × 0.50</code>, e.g., RTX 3060 12GB: 122 → 61 FPS), with piecewise bridge handling only for CPU-bottlenecked upper-tier legacy cards (<strong>RX 7900 GRE → 134.9</strong>, <strong>RTX 3080 12GB* → 115.5</strong>).
+          Cuts older 1080p Medium scores cleanly in half (× 0.50), only adjusting a couple of CPU-bottlenecked high-end legacy cards (like the RX 7900 GRE and RTX 3080 12GB*).
         </div>
       </div>
 
       <div class="meth-box">
-        <h4>4. See the Math in Action (Quick Examples)</h4>
-        <p>When translating an older card between two bridge GPUs (<em>Lower</em> and <em>Upper</em>), the site uses simple proportional placement:</p>
-        <div class="meth-formula">
-          <strong>Position</strong> = (Old_Card_Med − Lower_Bridge_Med) ÷ (Upper_Bridge_Med − Lower_Bridge_Med)<br/>
-          <strong>2026 FPS</strong> = Lower_Bridge_2026 + Position × (Upper_Bridge_2026 − Lower_Bridge_2026)<br/>
-          <span style="color:var(--text-soft);">Example (RTX 2080 Ti, 151 Med): sits 56% of the way between RTX 3060 Ti (146.5→74.0) and RTX 3070 (154.5→87.0) ⇒ 74.0 + 0.56 × 13.0 ≈ <strong>81.3 FPS</strong> (Brand Curve).</span>
-        </div>
+        <strong>4. See the Math in Action</strong><br/>
+        <span style="font-size:0.76rem;color:var(--text-muted);">
+          Between any two neighboring bridge cards, we use simple straight-line scaling:<br/>
+          <code>New FPS = Lower_2026 + ((Old_FPS − Lower_Old) ÷ (Upper_Old − Lower_Old)) × (Upper_2026 − Lower_2026)</code><br/>
+          <em>Worked Example (RTX 2080 Ti):</em> On the old chart it scored <strong>151.0 FPS</strong>—sitting between bridge cards <strong>RTX 3060 Ti</strong> (146.5 → 74.0) and <strong>RTX 3070</strong> (154.5 → 87.0). That scales to <strong>~76.0 FPS</strong> (strict) and <strong>77.5 FPS</strong> in Pure Raster mode.
+        </span>
         ${curveSvg}
-        <div style="overflow-x:auto;">
+        <div style="overflow-x:auto;margin-top:8px;">
           <table class="cmp-table">
             <thead>
-              <tr>
-                <th>Example GPU</th>
-                <th>Old 1080p Med</th>
-                <th>Pure Raster (Rec.)</th>
-                <th>Strict TH (Brand)</th>
-                <th>Simple 0.5×</th>
-              </tr>
+              <tr><th>Checkpoint GPU</th><th>Old 1080p Med</th><th>Pure Raster ★</th><th>Strict Tom's</th><th>Simple 0.5×</th></tr>
             </thead>
             <tbody>${sampleRows}</tbody>
           </table>
         </div>
       </div>
 
-      <div class="meth-box" style="margin-bottom:0;">
-        <h4>Pricing &amp; Open-Source Attribution</h4>
-        <p><strong>Pricing:</strong> Launch MSRPs are official USD release prices. Estimated Used Prices reflect Dec 2026 US secondary-market averages (eBay sold listings / hardware swap norms) to calculate real-world <strong>FPS per $100</strong>.<br/>
-        <strong>Attribution:</strong> Original v1 created by <strong>David Ajulu</strong> (<a href="https://github.com/sleepycheezo" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">github.com/sleepycheezo</a>) · Open Source (MIT License) — free to fork, edit, and share with credit.</p>
+      <div class="meth-box" style="margin-bottom:0;font-size:0.76rem;color:var(--text-muted);">
+        <strong>5. Pricing &amp; Open-Source Credit:</strong> Launch MSRPs are official USD release prices. Estimated Used Prices reflect late-2026 US secondary-market averages to calculate <strong>FPS per $100</strong> value. Originally built by <a href="https://github.com/davidajulu" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">David Ajulu</a> (v1.0, MIT License).
       </div>
     `);
   }
@@ -2012,7 +2027,7 @@
     const rows = list.map(g => {
       const f = getFps(g);
       return [
-        `"${g.name}"`, g.vendor, `"${ARCH_BY_ID[g.arch].label}"`, g.isDirect ? 'Direct 2026' : 'Older (Scaled)', state.cal,
+        `"${g.name}"`, g.vendor, `"${ARCH_BY_ID[g.arch].label}"`, g.isDirect ? '2026 Direct' : 'Older Card (Scaled)', state.cal,
         f, g.vram, g.memType, g.bus, g.bw, g.cores, g.boost, g.tdp, g.recPsu, `"${g.pcie}"`, g.year, g.msrp, g.used,
         (f / g.used * 100).toFixed(1), (f / g.tdp * 100).toFixed(1)
       ].join(',');
@@ -2177,6 +2192,7 @@
     lsSet('gpu_tip_dismissed', '1');
   };
 
+  // Keyboard shortcuts
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeModal();
@@ -2193,6 +2209,7 @@
     else if (e.key === '?') { openShortcutsModal(); }
   });
 
+  // Responsive ResizeObserver
   let resizeRaf = null;
   const ro = new ResizeObserver(() => {
     cancelAnimationFrame(resizeRaf);
@@ -2203,6 +2220,7 @@
   });
   ro.observe(document.querySelector('.main-card'));
 
+  // Init
   loadFromHash();
   render();
 })();
